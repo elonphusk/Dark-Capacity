@@ -1,0 +1,1673 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The Doorstep Playbook — Person-to-Person Sales</title>
+<meta name="description" content="An interactive field guide to the person-to-person pitch: every beat, why it works, and how to run it — from first day to master.">
+<style>
+/* ============================================================
+   TOKENS
+   ============================================================ */
+:root{
+  /* spacing scale */
+  --s1:4px; --s2:8px; --s3:12px; --s4:16px; --s6:24px; --s8:32px; --s12:48px; --s16:64px;
+  /* radius */
+  --r:14px; --r-sm:9px; --r-lg:20px; --r-pill:999px;
+  /* motion */
+  --t-micro:.18s; --t-std:.4s; --t-large:.55s; --t-exit:.32s;
+  --e-hg:cubic-bezier(.32,.72,.28,1);
+  --e-lift:cubic-bezier(.2,.8,.3,1);
+  --e-sym:cubic-bezier(.55,.08,.2,1);
+  /* type */
+  --f-ui:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  --f-script:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,"Times New Roman",serif;
+  --f-mono:ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,monospace;
+  /* layout */
+  --rail:264px; --topbar:60px; --measure:70ch;
+}
+
+/* ---------- THEME: FIELD DARK ---------- */
+:root[data-theme="dark"]{
+  --bg:#0A0E0D;
+  --bg-deep:#060908;
+  --surface:#121817;
+  --surface-2:#19211F;
+  --surface-3:#212B29;
+  --border:#232E2B;
+  --border-soft:#1B2422;
+  --text:#E8EFEC;
+  --text-dim:#9AAAA4;
+  --text-faint:#7E8F89;
+  --accent:#4ADE9B;
+  --accent-deep:#14B87A;
+  --accent-wash:rgba(74,222,155,.10);
+  --accent-line:rgba(74,222,155,.30);
+  --cyan:#5EC8E8;      --cyan-wash:rgba(94,200,232,.09);
+  --gold:#E8B84A;      --gold-wash:rgba(232,184,74,.09);
+  --coral:#FF8A6B;     --coral-wash:rgba(255,138,107,.09);
+  --violet:#B48CF2;    --violet-wash:rgba(180,140,242,.09);
+  --shadow:0 18px 50px -12px rgba(0,0,0,.72), 0 2px 8px -2px rgba(0,0,0,.6);
+  --glass:rgba(18,24,23,.82);
+  --scrim:rgba(4,7,6,.66);
+}
+/* ---------- THEME: DAYLIGHT (outdoor legibility) ---------- */
+:root[data-theme="light"]{
+  --bg:#F4F6F4;
+  --bg-deep:#E7ECE8;
+  --surface:#FFFFFF;
+  --surface-2:#EDF1EE;
+  --surface-3:#E2E9E4;
+  --border:#D4DDD8;
+  --border-soft:#E3EAE5;
+  --text:#0F1614;
+  --text-dim:#4A5A54;
+  --text-faint:#5D6E67;
+  --accent:#0B7A4E;
+  --accent-deep:#095F3D;
+  --accent-wash:rgba(11,122,78,.08);
+  --accent-line:rgba(11,122,78,.26);
+  --cyan:#0B6E88;      --cyan-wash:rgba(11,110,136,.08);
+  --gold:#8A6210;      --gold-wash:rgba(138,98,16,.09);
+  --coral:#B03A18;     --coral-wash:rgba(176,58,24,.08);
+  --violet:#6B3FB5;    --violet-wash:rgba(107,63,181,.08);
+  --shadow:0 18px 44px -14px rgba(16,32,26,.20), 0 2px 6px -2px rgba(16,32,26,.10);
+  --glass:rgba(255,255,255,.86);
+  --scrim:rgba(24,34,30,.34);
+}
+
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0; background:var(--bg); color:var(--text);
+  font:15px/1.6 var(--f-ui);
+  -webkit-font-smoothing:antialiased;
+  transition:background-color var(--t-std) ease, color var(--t-std) ease;
+  overflow-x:hidden;
+}
+h1,h2,h3,h4{margin:0; font-weight:640; letter-spacing:-.018em; line-height:1.24}
+p{margin:0}
+button{font:inherit; color:inherit; background:none; border:0; cursor:pointer}
+a{color:var(--accent); text-underline-offset:3px}
+::selection{background:var(--accent-line); color:var(--text)}
+:focus-visible{outline:2px solid var(--accent); outline-offset:3px; border-radius:var(--r-sm)}
+
+/* ============================================================
+   TOP BAR
+   ============================================================ */
+.topbar{
+  position:sticky; top:0; z-index:60; height:var(--topbar);
+  display:flex; align-items:center; gap:var(--s3);
+  padding:0 var(--s4);
+  background:var(--glass); backdrop-filter:blur(18px) saturate(150%);
+  -webkit-backdrop-filter:blur(18px) saturate(150%);
+  border-bottom:1px solid var(--border-soft);
+  transition:background-color var(--t-std) ease, border-color var(--t-std) ease;
+}
+.brand{display:flex; align-items:center; gap:var(--s3); min-width:0; margin-right:auto}
+.mark{
+  width:30px; height:30px; flex:none; border-radius:9px;
+  background:linear-gradient(145deg,var(--accent),var(--accent-deep));
+  display:grid; place-items:center; color:var(--bg-deep); font-weight:800; font-size:14px;
+  box-shadow:0 0 0 1px var(--accent-line), 0 6px 18px -8px var(--accent);
+}
+.brand-txt{min-width:0}
+.brand-txt b{display:block; font-size:14px; font-weight:660; letter-spacing:-.02em; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.brand-txt span{display:block; font-size:11px; color:var(--text-faint); letter-spacing:.04em; text-transform:uppercase; white-space:nowrap}
+
+/* segmented control */
+.seg{
+  display:flex; align-items:center; padding:3px; gap:2px;
+  background:var(--surface-2); border:1px solid var(--border-soft); border-radius:var(--r-pill);
+  position:relative;
+}
+.seg button{
+  position:relative; z-index:1; padding:6px 13px; border-radius:var(--r-pill);
+  font-size:12.5px; font-weight:560; color:var(--text-dim); white-space:nowrap;
+  transition:color var(--t-micro) ease;
+}
+.seg button[aria-pressed="true"]{color:var(--bg-deep)}
+:root[data-theme="light"] .seg button[aria-pressed="true"]{color:#fff}
+.seg button:hover{color:var(--text)}
+.seg button[aria-pressed="true"]:hover{color:var(--bg-deep)}
+:root[data-theme="light"] .seg button[aria-pressed="true"]:hover{color:#fff}
+.seg-thumb{
+  position:absolute; top:3px; bottom:3px; left:0; width:0;
+  background:linear-gradient(145deg,var(--accent),var(--accent-deep));
+  border-radius:var(--r-pill); z-index:0;
+  transition:transform var(--t-std) var(--e-hg), width var(--t-std) var(--e-hg);
+  will-change:transform,width;
+}
+
+.icon-btn{
+  width:36px; height:36px; flex:none; display:grid; place-items:center;
+  border-radius:10px; color:var(--text-dim);
+  border:1px solid transparent;
+  transition:background-color var(--t-micro) ease, color var(--t-micro) ease, border-color var(--t-micro) ease, transform var(--t-micro) var(--e-lift);
+}
+.icon-btn:hover{background:var(--surface-2); color:var(--text); border-color:var(--border-soft)}
+.icon-btn:active{transform:scale(.94)}
+.icon-btn svg{width:17px; height:17px; fill:none; stroke:currentColor; stroke-width:1.9; stroke-linecap:round; stroke-linejoin:round}
+
+/* progress ring */
+.ring{position:relative; width:36px; height:36px; flex:none; display:grid; place-items:center}
+.ring svg{width:36px; height:36px; transform:rotate(-90deg)}
+.ring circle{fill:none; stroke-width:2.75}
+.ring .trk{stroke:var(--border)}
+.ring .val{stroke:var(--accent); stroke-linecap:round; transition:stroke-dashoffset var(--t-large) var(--e-hg)}
+.ring b{position:absolute; font-size:10px; font-weight:700; color:var(--text-dim); letter-spacing:-.03em}
+
+/* ============================================================
+   SHELL
+   ============================================================ */
+.shell{display:grid; grid-template-columns:var(--rail) minmax(0,1fr); align-items:start}
+
+/* ---------- RAIL ---------- */
+.rail{
+  position:sticky; top:var(--topbar); height:calc(100vh - var(--topbar));
+  overflow-y:auto; overscroll-behavior:contain;
+  padding:var(--s6) var(--s3) var(--s16);
+  border-right:1px solid var(--border-soft);
+  scrollbar-width:thin; scrollbar-color:var(--border) transparent;
+}
+.rail::-webkit-scrollbar{width:7px}
+.rail::-webkit-scrollbar-thumb{background:var(--border); border-radius:99px}
+.rail-h{
+  padding:0 var(--s3) var(--s2); font-size:10.5px; font-weight:680;
+  letter-spacing:.1em; text-transform:uppercase; color:var(--text-faint);
+}
+.rail-h + .rail-h{margin-top:var(--s6)}
+.nav-item{
+  display:flex; align-items:center; gap:10px; width:100%;
+  padding:8px var(--s3); border-radius:10px; text-align:left;
+  color:var(--text-dim); font-size:13.5px; line-height:1.35;
+  border:1px solid transparent;
+  transition:background-color var(--t-micro) ease, color var(--t-micro) ease, border-color var(--t-micro) ease;
+}
+.nav-item:hover{background:var(--surface-2); color:var(--text)}
+.nav-item[aria-current="true"]{background:var(--accent-wash); color:var(--text); border-color:var(--accent-line)}
+.nav-num{
+  width:21px; height:21px; flex:none; display:grid; place-items:center;
+  border-radius:6px; background:var(--surface-2); border:1px solid var(--border-soft);
+  font-size:10.5px; font-weight:680; color:var(--text-faint); font-variant-numeric:tabular-nums;
+  transition:background-color var(--t-micro) ease, color var(--t-micro) ease, border-color var(--t-micro) ease;
+}
+.nav-item[aria-current="true"] .nav-num{background:var(--accent); color:var(--bg-deep); border-color:transparent}
+.nav-item[data-mastery="2"] .nav-num{background:var(--accent-wash); color:var(--accent); border-color:var(--accent-line)}
+.nav-item[data-mastery="1"] .nav-num{color:var(--gold); border-color:var(--gold-wash)}
+.nav-label{flex:1; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap}
+.nav-day{
+  font-size:9.5px; font-weight:700; letter-spacing:.06em; padding:2px 5px; border-radius:5px;
+  background:var(--surface-2); color:var(--text-faint); flex:none;
+}
+
+/* track switcher relocates from topbar to rail on narrow screens */
+.rail-tracks{display:none}
+@media (max-width:880px){
+  .topbar-tracks{display:none}
+  .rail-tracks{display:flex; flex:none; margin-right:var(--s2)}
+}
+
+/* ---------- MAIN ---------- */
+main{padding:var(--s8) var(--s8) var(--s16); min-width:0; max-width:1080px}
+.sec{margin-bottom:var(--s16); scroll-margin-top:calc(var(--topbar) + 16px)}
+.sec-head{margin-bottom:var(--s6)}
+.eyebrow{
+  display:inline-flex; align-items:center; gap:7px; margin-bottom:var(--s3);
+  font-size:10.5px; font-weight:700; letter-spacing:.11em; text-transform:uppercase; color:var(--accent);
+}
+.eyebrow::before{content:""; width:16px; height:1.5px; background:var(--accent); border-radius:2px}
+h2.sec-title{font-size:clamp(23px,3vw,30px); letter-spacing:-.028em}
+.sec-sub{margin-top:var(--s3); color:var(--text-dim); font-size:15px; max-width:var(--measure)}
+
+/* ============================================================
+   BEAT CARD
+   ============================================================ */
+.beat{
+  border:1px solid var(--border); border-radius:var(--r-lg); background:var(--surface);
+  margin-bottom:var(--s4); overflow:hidden;
+  transition:border-color var(--t-std) var(--e-hg), box-shadow var(--t-std) var(--e-hg), transform var(--t-std) var(--e-hg), opacity var(--t-std) ease;
+}
+.beat:hover{border-color:var(--border)}
+.beat.is-open{border-color:var(--accent-line); box-shadow:var(--shadow)}
+.beat-in{animation:beatIn .5s var(--e-hg) both}
+@keyframes beatIn{from{opacity:0; transform:translateY(10px)} to{opacity:1; transform:none}}
+
+.beat-top{
+  display:flex; align-items:flex-start; gap:var(--s4); width:100%;
+  padding:var(--s4) var(--s4); text-align:left;
+  transition:background-color var(--t-micro) ease;
+}
+.beat-top:hover{background:var(--surface-2)}
+.beat-idx{
+  width:34px; height:34px; flex:none; display:grid; place-items:center; border-radius:10px;
+  background:var(--surface-2); border:1px solid var(--border);
+  font-size:13px; font-weight:700; color:var(--text-dim); font-variant-numeric:tabular-nums;
+  transition:background-color var(--t-std) var(--e-hg), color var(--t-std) var(--e-hg), border-color var(--t-std) var(--e-hg);
+}
+.beat.is-open .beat-idx{background:linear-gradient(145deg,var(--accent),var(--accent-deep)); color:var(--bg-deep); border-color:transparent}
+:root[data-theme="light"] .beat.is-open .beat-idx{color:#fff}
+.beat[data-mastery="2"] .beat-idx{background:var(--accent-wash); color:var(--accent); border-color:var(--accent-line)}
+.beat-head{flex:1; min-width:0}
+.beat-title{font-size:16.5px; font-weight:640; letter-spacing:-.02em; display:flex; align-items:center; gap:var(--s2); flex-wrap:wrap}
+.beat-job{margin-top:5px; font-size:13.5px; color:var(--text-dim); line-height:1.5}
+.beat-meta{display:flex; align-items:center; gap:var(--s2); flex:none; padding-top:3px}
+.chev{
+  width:26px; height:26px; display:grid; place-items:center; color:var(--text-faint);
+  transition:transform var(--t-std) var(--e-hg), color var(--t-micro) ease;
+}
+.chev svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.beat.is-open > .beat-top .chev{transform:rotate(180deg); color:var(--accent)}
+
+.tag{
+  font-size:10px; font-weight:700; letter-spacing:.07em; text-transform:uppercase;
+  padding:3px 7px; border-radius:6px; white-space:nowrap;
+  background:var(--surface-2); color:var(--text-faint); border:1px solid var(--border-soft);
+}
+.tag.day1{color:var(--accent); background:var(--accent-wash); border-color:var(--accent-line)}
+.tag.day2{color:var(--cyan); background:var(--cyan-wash); border-color:transparent}
+.tag.day3{color:var(--violet); background:var(--violet-wash); border-color:transparent}
+.tag.time{color:var(--text-faint); font-variant-numeric:tabular-nums; letter-spacing:.02em; text-transform:none}
+
+/* expand without animating layout */
+.beat-body{display:grid; grid-template-rows:0fr; transition:grid-template-rows var(--t-std) var(--e-hg)}
+.beat.is-open .beat-body{grid-template-rows:1fr}
+.beat-body > div{overflow:hidden; min-height:0}
+.beat-inner{padding:0 var(--s4) var(--s4); opacity:0; transform:translateY(-4px); transition:opacity var(--t-exit) ease, transform var(--t-exit) var(--e-hg)}
+.beat.is-open .beat-inner{opacity:1; transform:none; transition-delay:.06s}
+
+/* ---------- script block ---------- */
+.script{
+  position:relative; padding:var(--s4) var(--s4) var(--s4) var(--s6);
+  background:var(--surface-2); border-radius:var(--r); border:1px solid var(--border-soft);
+  font-family:var(--f-script); font-size:16.5px; line-height:1.7; color:var(--text);
+}
+.script::before{content:""; position:absolute; left:0; top:12px; bottom:12px; width:3px; border-radius:2px; background:linear-gradient(var(--accent),var(--accent-deep))}
+.script + .script{margin-top:var(--s2)}
+.script-lbl{
+  display:block; margin-bottom:var(--s2); font-family:var(--f-ui); font-size:10px; font-weight:700;
+  letter-spacing:.1em; text-transform:uppercase; color:var(--text-faint);
+}
+.stage{
+  display:inline-block; margin:0 2px; padding:1px 6px; border-radius:5px;
+  font-family:var(--f-ui); font-size:11px; font-weight:700; letter-spacing:.05em;
+  background:var(--gold-wash); color:var(--gold); vertical-align:middle;
+}
+.beat-fill{
+  display:inline-block; min-width:74px; border-bottom:1.5px dashed var(--text-faint);
+  vertical-align:baseline; margin:0 3px;
+}
+
+/* key phrases — emphasised in learn/field, hidden in drill */
+.blank{
+  display:inline; padding:0 1px; border-radius:4px; background:none; color:inherit;
+  box-shadow:inset 0 -2px 0 -1px var(--accent-line);
+  transition:background-color var(--t-micro) ease, color var(--t-micro) ease, box-shadow var(--t-micro) ease;
+}
+.blank::after{content:none}
+body[data-mode="drill"] .blank{
+  display:inline-block; position:relative; padding:0 4px; min-width:2.4em; cursor:pointer;
+  background:var(--surface-3); color:transparent; user-select:none;
+  box-shadow:inset 0 0 0 1px var(--border);
+}
+body[data-mode="drill"] .blank::after{
+  content:"?"; position:absolute; inset:0; display:grid; place-items:center;
+  color:var(--text-faint); font-family:var(--f-ui); font-size:12px; font-weight:700;
+  transition:opacity var(--t-micro) ease;
+}
+body[data-mode="drill"] .blank:hover{box-shadow:inset 0 0 0 1px var(--accent-line)}
+body[data-mode="drill"] .blank.revealed{background:var(--accent-wash); color:var(--text); box-shadow:inset 0 0 0 1px var(--accent-line)}
+body[data-mode="drill"] .blank.revealed::after{opacity:0}
+
+/* ---------- layers ---------- */
+.layers{margin-top:var(--s4); display:grid; gap:var(--s2)}
+.layer{
+  border-radius:var(--r); border:1px solid var(--border-soft); background:var(--surface-2);
+  overflow:hidden;
+  transition:border-color var(--t-micro) ease, background-color var(--t-micro) ease;
+}
+.layer:hover{border-color:var(--border)}
+.layer-top{
+  display:flex; align-items:center; gap:10px; width:100%; padding:11px var(--s3);
+  font-size:12.5px; font-weight:640; letter-spacing:.01em; color:var(--text);
+  transition:background-color var(--t-micro) ease;
+}
+.layer-top:hover{background:var(--surface-3)}
+.layer-dot{width:7px; height:7px; border-radius:50%; flex:none; background:var(--text-faint)}
+.layer-top .chev{margin-left:auto; width:20px; height:20px}
+.layer-top .chev svg{width:13px;height:13px}
+.layer.open .chev{transform:rotate(180deg)}
+.layer-body{display:grid; grid-template-rows:0fr; transition:grid-template-rows var(--t-std) var(--e-hg)}
+.layer.open .layer-body{grid-template-rows:1fr}
+.layer-body > div{overflow:hidden; min-height:0}
+.layer-inner{padding:0 var(--s3) var(--s3); color:var(--text-dim); font-size:14px; line-height:1.66; max-width:var(--measure)}
+.layer-inner strong{color:var(--text); font-weight:620}
+.layer-inner p + p{margin-top:var(--s2)}
+
+.layer[data-k="why"] .layer-dot{background:var(--cyan)}
+.layer[data-k="why"].open{background:var(--cyan-wash)}
+.layer[data-k="delivery"] .layer-dot{background:var(--accent)}
+.layer[data-k="delivery"].open{background:var(--accent-wash)}
+.layer[data-k="trap"] .layer-dot{background:var(--coral)}
+.layer[data-k="trap"].open{background:var(--coral-wash)}
+.layer[data-k="master"] .layer-dot{background:var(--gold)}
+.layer[data-k="master"].open{background:var(--gold-wash)}
+.layer[data-k="flag"] .layer-dot{background:var(--violet)}
+.layer[data-k="flag"].open{background:var(--violet-wash)}
+
+/* mastery control */
+.mastery{display:flex; align-items:center; gap:var(--s2); margin-top:var(--s4); padding-top:var(--s4); border-top:1px solid var(--border-soft); flex-wrap:wrap}
+.mastery-lbl{font-size:11.5px; color:var(--text-faint); font-weight:600; letter-spacing:.04em; text-transform:uppercase; margin-right:auto}
+.pill{
+  padding:7px 13px; border-radius:var(--r-pill); font-size:12.5px; font-weight:600;
+  border:1px solid var(--border); color:var(--text-dim); background:var(--surface-2);
+  transition:background-color var(--t-micro) ease, color var(--t-micro) ease, border-color var(--t-micro) ease, transform var(--t-micro) var(--e-lift);
+}
+.pill:hover{color:var(--text); border-color:var(--text-faint)}
+.pill:active{transform:scale(.96)}
+.pill[aria-pressed="true"][data-v="1"]{background:var(--gold-wash); color:var(--gold); border-color:var(--gold)}
+.pill[aria-pressed="true"][data-v="2"]{background:var(--accent-wash); color:var(--accent); border-color:var(--accent)}
+
+/* ============================================================
+   MODE: DRILL / FIELD
+   ============================================================ */
+body[data-mode="drill"] .beat-job,
+body[data-mode="drill"] .layers{display:none}
+body[data-mode="drill"] .drill-tools{display:flex}
+.drill-tools{display:none; align-items:center; gap:var(--s2); margin-top:var(--s3); flex-wrap:wrap}
+
+body[data-mode="field"] .layers,
+body[data-mode="field"] .mastery,
+body[data-mode="field"] .rail,
+body[data-mode="field"] .field-hide{display:none}
+body[data-mode="field"] .shell{grid-template-columns:minmax(0,1fr)}
+body[data-mode="field"] main{padding-left:var(--s4); padding-right:var(--s4); max-width:760px; margin:0 auto}
+body[data-mode="field"] .script{font-size:19px; line-height:1.66; padding:var(--s4)}
+body[data-mode="field"] .beat-body{grid-template-rows:1fr}
+body[data-mode="field"] .beat-inner{opacity:1; transform:none}
+body[data-mode="field"] .beat-top{pointer-events:none}
+body[data-mode="field"] .chev{display:none}
+body[data-mode="field"] .beat-cue{display:block}
+.beat-cue{
+  display:none; margin-top:var(--s3); padding:var(--s3);
+  border-radius:var(--r); border:1px dashed var(--accent-line); background:var(--accent-wash);
+  font-size:14px; line-height:1.55; color:var(--text);
+}
+.beat-cue b{color:var(--accent); font-weight:700; letter-spacing:.04em; font-size:10.5px; text-transform:uppercase; display:block; margin-bottom:4px}
+
+/* ============================================================
+   GENERIC CARDS / GRIDS
+   ============================================================ */
+.grid{display:grid; gap:var(--s3)}
+.grid.two{grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+.grid.three{grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.card{
+  padding:var(--s4); border-radius:var(--r); border:1px solid var(--border); background:var(--surface);
+  transition:border-color var(--t-micro) ease, transform var(--t-std) var(--e-hg), box-shadow var(--t-std) var(--e-hg);
+}
+.card:hover{border-color:var(--accent-line); transform:translateY(-2px); box-shadow:var(--shadow)}
+.card h4{font-size:14.5px; margin-bottom:var(--s2); display:flex; align-items:center; gap:var(--s2)}
+.card p{font-size:13.5px; color:var(--text-dim); line-height:1.6}
+.card p + p{margin-top:var(--s2)}
+.card .kicker{font-size:10.5px; font-weight:700; letter-spacing:.09em; text-transform:uppercase; color:var(--accent); margin-bottom:6px; display:block}
+
+.stat{padding:var(--s4); border-radius:var(--r); background:var(--surface); border:1px solid var(--border)}
+.stat b{display:block; font-size:27px; font-weight:700; letter-spacing:-.03em; color:var(--accent); font-variant-numeric:tabular-nums; line-height:1.1}
+.stat b .unit{font-size:15px; font-weight:600; letter-spacing:-.01em; margin-left:2px; opacity:.75}
+.stat > span{display:block; margin-top:6px; font-size:12.5px; color:var(--text-dim); line-height:1.45}
+
+/* callout */
+.callout{
+  display:flex; gap:var(--s3); padding:var(--s4); border-radius:var(--r);
+  background:var(--violet-wash); border:1px solid transparent; border-left:3px solid var(--violet);
+  font-size:14px; line-height:1.62; color:var(--text-dim); max-width:var(--measure);
+}
+.callout.warn{background:var(--coral-wash); border-left-color:var(--coral)}
+.callout.good{background:var(--accent-wash); border-left-color:var(--accent)}
+.callout b{color:var(--text); display:block; margin-bottom:4px; font-weight:640}
+.callout svg{width:18px;height:18px;flex:none;margin-top:2px;fill:none;stroke:var(--violet);stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.callout.warn svg{stroke:var(--coral)}
+.callout.good svg{stroke:var(--accent)}
+
+/* say-this / not-this */
+.swap{display:grid; gap:var(--s2); margin-top:var(--s3)}
+.swap-row{display:flex; gap:10px; padding:11px var(--s3); border-radius:10px; font-size:13.5px; line-height:1.55; align-items:flex-start}
+.swap-row.no{background:var(--coral-wash); color:var(--text-dim)}
+.swap-row.yes{background:var(--accent-wash); color:var(--text-dim)}
+.swap-row i{font-style:normal; font-weight:800; flex:none; font-size:12px; letter-spacing:.06em; padding-top:1px}
+.swap-row.no i{color:var(--coral)}
+.swap-row.yes i{color:var(--accent)}
+
+/* ============================================================
+   OBJECTIONS
+   ============================================================ */
+.obj-filters{display:flex; gap:var(--s2); flex-wrap:wrap; margin-bottom:var(--s4)}
+.obj{
+  border:1px solid var(--border); border-radius:var(--r); background:var(--surface); overflow:hidden;
+  transition:border-color var(--t-micro) ease, opacity var(--t-std) ease, transform var(--t-std) var(--e-hg);
+}
+.obj.open{border-color:var(--accent-line)}
+.obj-top{display:flex; align-items:center; gap:var(--s3); width:100%; padding:13px var(--s4); text-align:left; transition:background-color var(--t-micro) ease}
+.obj-top:hover{background:var(--surface-2)}
+.obj-q{flex:1; font-size:14.5px; font-weight:580; letter-spacing:-.012em}
+.obj-body{display:grid; grid-template-rows:0fr; transition:grid-template-rows var(--t-std) var(--e-hg)}
+.obj.open .obj-body{grid-template-rows:1fr}
+.obj-body > div{overflow:hidden; min-height:0}
+.obj-inner{padding:0 var(--s4) var(--s4); max-width:var(--measure)}
+.obj-means{font-size:13px; color:var(--text-faint); font-style:italic; margin-bottom:var(--s3); padding-left:var(--s3); border-left:2px solid var(--border)}
+.obj-say{
+  font-family:var(--f-script); font-size:16px; line-height:1.65; color:var(--text);
+  padding:var(--s3); border-radius:10px; background:var(--accent-wash); border:1px solid var(--accent-line);
+}
+.obj-then{margin-top:var(--s3); font-size:13.5px; color:var(--text-dim); line-height:1.6}
+.obj-then b{color:var(--text); font-weight:620}
+.hidden-filter{display:none}
+
+/* ============================================================
+   SEARCH SURFACE (reveal → act → retract)
+   ============================================================ */
+.scrim{
+  position:fixed; inset:0; z-index:90; background:var(--scrim);
+  opacity:0; visibility:hidden; pointer-events:none;
+  backdrop-filter:blur(3px); -webkit-backdrop-filter:blur(3px);
+  transition:opacity var(--t-exit) ease, visibility 0s linear var(--t-exit);
+}
+.scrim.on{opacity:1; visibility:visible; pointer-events:auto; transition:opacity var(--t-std) ease, visibility 0s}
+.palette{
+  position:fixed; z-index:91; top:0; left:50%; width:min(660px,calc(100vw - 32px));
+  margin-top:11vh; transform:translate(-50%,-14px) scale(.985); opacity:0; visibility:hidden; pointer-events:none;
+  background:var(--surface); border:1px solid var(--border); border-radius:var(--r-lg);
+  box-shadow:var(--shadow); overflow:hidden;
+  transition:opacity var(--t-exit) ease, transform var(--t-exit) var(--e-hg), visibility 0s linear var(--t-exit);
+}
+.palette.on{opacity:1; visibility:visible; pointer-events:auto; transform:translate(-50%,0) scale(1);
+  transition:opacity var(--t-std) ease, transform var(--t-std) var(--e-hg), visibility 0s}
+.palette-in{display:flex; align-items:center; gap:var(--s3); padding:var(--s4); border-bottom:1px solid var(--border-soft)}
+.palette-in svg{width:18px;height:18px;flex:none;fill:none;stroke:var(--text-faint);stroke-width:2;stroke-linecap:round}
+.palette-in input{
+  flex:1; background:none; border:0; outline:0; color:var(--text);
+  font:16px/1.4 var(--f-ui); letter-spacing:-.01em;
+}
+.palette-in input::placeholder{color:var(--text-faint)}
+.kbd{
+  font:11px/1 var(--f-mono); padding:4px 6px; border-radius:6px; color:var(--text-faint);
+  background:var(--surface-2); border:1px solid var(--border); flex:none;
+}
+.results{max-height:min(52vh,430px); overflow-y:auto; padding:var(--s2); scrollbar-width:thin}
+.res{
+  display:block; width:100%; text-align:left; padding:10px var(--s3); border-radius:10px;
+  transition:background-color var(--t-micro) ease;
+}
+.res:hover,.res.sel{background:var(--surface-2)}
+.res b{display:block; font-size:13.5px; font-weight:600; letter-spacing:-.01em}
+.res span{display:block; margin-top:2px; font-size:12.5px; color:var(--text-faint); overflow:hidden; text-overflow:ellipsis; white-space:nowrap}
+.res mark{background:var(--accent-wash); color:var(--accent); border-radius:3px; padding:0 2px}
+.res-cat{font-size:10px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:var(--accent); margin-left:6px}
+.res-empty{padding:var(--s6); text-align:center; color:var(--text-faint); font-size:13.5px}
+
+/* ============================================================
+   PACING TIMER (dynamic surface)
+   ============================================================ */
+.timer{
+  position:fixed; z-index:70; right:var(--s4); bottom:var(--s4);
+  background:var(--glass); backdrop-filter:blur(18px) saturate(150%); -webkit-backdrop-filter:blur(18px) saturate(150%);
+  border:1px solid var(--border); border-radius:var(--r); box-shadow:var(--shadow);
+  padding:var(--s3) var(--s4); display:flex; align-items:center; gap:var(--s3);
+  transform:translateY(calc(100% + 24px)); opacity:0; visibility:hidden; pointer-events:none;
+  transition:transform var(--t-exit) var(--e-hg), opacity var(--t-exit) ease, visibility 0s linear var(--t-exit);
+}
+.timer.on{transform:none; opacity:1; visibility:visible; pointer-events:auto;
+  transition:transform var(--t-std) var(--e-hg), opacity var(--t-std) ease, visibility 0s}
+.timer-clock{font:600 22px/1 var(--f-mono); font-variant-numeric:tabular-nums; letter-spacing:-.02em; min-width:66px}
+.timer-meta{font-size:11px; color:var(--text-faint); line-height:1.4}
+.timer-meta b{display:block; color:var(--text-dim); font-size:12px; font-weight:600}
+.timer.over .timer-clock{color:var(--coral)}
+.timer.warn .timer-clock{color:var(--gold)}
+
+/* ============================================================
+   RUBRIC
+   ============================================================ */
+.rub{border:1px solid var(--border); border-radius:var(--r-lg); background:var(--surface); overflow:hidden}
+.rub-row{display:flex; align-items:center; gap:var(--s3); padding:12px var(--s4); border-bottom:1px solid var(--border-soft)}
+.rub-row:last-child{border-bottom:0}
+.rub-row:nth-child(even){background:var(--surface-2)}
+.rub-name{flex:1; min-width:0; font-size:13.5px}
+.rub-name span{display:block; font-size:11.5px; color:var(--text-faint); margin-top:2px}
+.rub-opts{display:flex; gap:5px; flex:none}
+.rub-opts button{
+  width:34px; height:30px; border-radius:8px; border:1px solid var(--border); background:var(--surface);
+  font-size:12px; font-weight:700; color:var(--text-faint);
+  transition:background-color var(--t-micro) ease, color var(--t-micro) ease, border-color var(--t-micro) ease, transform var(--t-micro) var(--e-lift);
+}
+.rub-opts button:hover{color:var(--text); border-color:var(--text-faint)}
+.rub-opts button:active{transform:scale(.93)}
+.rub-opts button[aria-pressed="true"][data-v="0"]{background:var(--coral-wash); color:var(--coral); border-color:var(--coral)}
+.rub-opts button[aria-pressed="true"][data-v="1"]{background:var(--gold-wash); color:var(--gold); border-color:var(--gold)}
+.rub-opts button[aria-pressed="true"][data-v="2"]{background:var(--accent-wash); color:var(--accent); border-color:var(--accent)}
+.rub-foot{display:flex; align-items:center; gap:var(--s4); padding:var(--s4); background:var(--surface-2); border-top:1px solid var(--border); flex-wrap:wrap}
+.rub-score{font:700 26px/1 var(--f-ui); font-variant-numeric:tabular-nums; letter-spacing:-.03em; color:var(--accent)}
+.rub-verdict{flex:1; min-width:200px; font-size:13px; color:var(--text-dim); line-height:1.5}
+
+/* ============================================================
+   MISC
+   ============================================================ */
+.toast{
+  position:fixed; z-index:95; left:50%; bottom:var(--s6);
+  transform:translate(-50%,16px); opacity:0; visibility:hidden; pointer-events:none;
+  padding:10px var(--s4); border-radius:var(--r-pill);
+  background:var(--surface-3); border:1px solid var(--border); box-shadow:var(--shadow);
+  font-size:13px; font-weight:560; text-align:center;
+  max-width:calc(100vw - 2*var(--s4));
+  transition:transform var(--t-exit) var(--e-hg), opacity var(--t-exit) ease, visibility 0s linear var(--t-exit);
+}
+.toast.on{transform:translate(-50%,0); opacity:1; visibility:visible;
+  transition:transform var(--t-std) var(--e-hg), opacity var(--t-std) ease, visibility 0s}
+
+.flow{display:flex; align-items:center; gap:var(--s2); flex-wrap:wrap; margin-top:var(--s4)}
+.flow-step{
+  display:flex; align-items:center; gap:8px; padding:8px 13px; border-radius:var(--r-pill);
+  background:var(--surface); border:1px solid var(--border); font-size:12.5px; font-weight:560;
+  transition:border-color var(--t-micro) ease, background-color var(--t-micro) ease, transform var(--t-micro) var(--e-lift);
+}
+.flow-step:hover{border-color:var(--accent-line); background:var(--accent-wash); transform:translateY(-1px)}
+.flow-step i{font-style:normal; font-size:10.5px; font-weight:700; color:var(--text-faint); font-variant-numeric:tabular-nums}
+.flow-arrow{color:var(--text-faint); flex:none}
+.flow-arrow svg{width:13px;height:13px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+
+footer{
+  border-top:1px solid var(--border-soft); padding:var(--s8) var(--s8) var(--s12);
+  color:var(--text-faint); font-size:12.5px; line-height:1.7; max-width:1080px;
+}
+footer .legal{margin-top:var(--s4); font-size:11.5px; opacity:.85}
+footer b{color:var(--text-dim); font-weight:600}
+
+.skip{position:absolute; left:-9999px; top:0; z-index:100; padding:10px 16px; background:var(--surface-3); border-radius:0 0 var(--r-sm) 0}
+.skip:focus{left:0}
+
+/* ============================================================
+   RESPONSIVE
+   ============================================================ */
+@media (max-width:1000px){
+  :root{--rail:0px}
+  .shell{grid-template-columns:minmax(0,1fr)}
+  .rail{
+    position:static; height:auto; border-right:0; border-bottom:1px solid var(--border-soft);
+    display:flex; gap:var(--s2); overflow-x:auto; padding:var(--s3) var(--s4);
+    scroll-snap-type:x proximity;
+  }
+  .rail-h{display:none}
+  .nav-item{width:auto; flex:none; scroll-snap-align:start; padding:7px 12px; border:1px solid var(--border); background:var(--surface)}
+  .nav-label{max-width:150px}
+  .nav-day{display:none}
+  main{padding:var(--s6) var(--s4) var(--s16)}
+  footer{padding:var(--s6) var(--s4) var(--s12)}
+}
+@media (max-width:720px){
+  .brand-txt span{display:none}
+  .topbar{gap:var(--s2); padding:0 var(--s3)}
+  .seg button{padding:6px 10px; font-size:12px}
+  .beat-top{padding:var(--s3); gap:var(--s3)}
+  .beat-inner{padding:0 var(--s3) var(--s3)}
+  .script{font-size:15.5px; padding:var(--s3) var(--s3) var(--s3) var(--s4)}
+  .timer{left:var(--s4); right:var(--s4); bottom:var(--s3)}
+  .rub-row{flex-wrap:wrap}
+}
+@media (max-width:560px){
+  h2.sec-title{font-size:21px}
+}
+
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{
+    animation-duration:.01ms !important; animation-iteration-count:1 !important;
+    transition-duration:.01ms !important; scroll-behavior:auto !important;
+  }
+}
+
+@media print{
+  .topbar,.rail,.timer,.palette,.scrim,.toast,.mastery,.drill-tools,.chev,.no-print{display:none !important}
+  body{background:#fff; color:#000; font-size:11pt}
+  .shell{display:block}
+  main{max-width:none; padding:0}
+  .beat,.card,.obj,.rub{break-inside:avoid; border-color:#bbb; box-shadow:none}
+  .beat-body,.layer-body,.obj-body{grid-template-rows:1fr !important}
+  .beat-inner,.layer-inner{opacity:1 !important; transform:none !important}
+  .layer-body > div,.beat-body > div{overflow:visible}
+  .blank{background:none !important; color:#000 !important; box-shadow:none !important}
+  .blank::after{display:none}
+  .sec{margin-bottom:24pt}
+}
+</style>
+</head>
+<body data-mode="learn" data-track="all">
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="topbar">
+  <div class="brand">
+    <div class="mark">P2P</div>
+    <div class="brand-txt">
+      <b>The Doorstep Playbook</b>
+      <span>Person-to-person field guide</span>
+    </div>
+  </div>
+
+  <div class="seg tracks topbar-tracks" role="group" aria-label="Training track">
+    <div class="seg-thumb" data-thumb="tracks"></div>
+    <button data-track="all" aria-pressed="true">Full pitch</button>
+    <button data-track="1">Day 1</button>
+    <button data-track="2">Day 2</button>
+    <button data-track="3">Day 3</button>
+  </div>
+
+  <div class="seg modes" role="group" aria-label="View mode">
+    <div class="seg-thumb" data-thumb="modes"></div>
+    <button data-mode="learn" aria-pressed="true">Learn</button>
+    <button data-mode="drill">Drill</button>
+    <button data-mode="field">Field</button>
+  </div>
+
+  <button class="icon-btn" id="btn-search" title="Search (/)" aria-label="Search">
+    <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+  </button>
+  <button class="icon-btn" id="btn-timer" title="Pacing timer (p)" aria-label="Pacing timer">
+    <svg viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M9 2h6"/></svg>
+  </button>
+  <button class="icon-btn" id="btn-theme" title="Theme (t)" aria-label="Toggle theme">
+    <svg viewBox="0 0 24 24" id="icon-theme"><path d="M21 13a9 9 0 1 1-10-10 7 7 0 0 0 10 10Z"/></svg>
+  </button>
+  <div class="ring" id="ring" title="Mastery progress">
+    <svg viewBox="0 0 36 36"><circle class="trk" cx="18" cy="18" r="15.5"/><circle class="val" cx="18" cy="18" r="15.5" stroke-dasharray="97.4" stroke-dashoffset="97.4"/></svg>
+    <b id="ring-txt">0%</b>
+  </div>
+</header>
+
+<div class="shell">
+  <nav class="rail" id="rail" aria-label="Sections"></nav>
+
+  <main id="main">
+
+    <!-- ===== ORIENTATION ===== -->
+    <section class="sec" id="start">
+      <div class="sec-head">
+        <div class="eyebrow">Start here</div>
+        <h2 class="sec-title">One pitch, thirteen beats, three days.</h2>
+        <p class="sec-sub">This is a working breakdown of a live person-to-person fundraising pitch — the kind you run on a sidewalk, at a table, or at a door. Every beat below carries the exact words, the job that beat performs, the psychology underneath it, and the specific way new reps lose it. Run it in <b>Learn</b> to study, <b>Drill</b> to memorize, <b>Field</b> to use.</p>
+      </div>
+
+      <div class="grid three" style="margin-bottom:var(--s6)">
+        <div class="stat"><b>13</b><span>beats from stop to thank-you</span></div>
+        <div class="stat"><b>4–6<span class="unit">min</span></b><span>target length of a full pitch</span></div>
+        <div class="stat"><b>~90<span class="unit">sec</span></b><span>to the first ask — before the wall goes up</span></div>
+      </div>
+
+      <div class="grid two">
+        <div class="card">
+          <span class="kicker">The three modes</span>
+          <h4>Pick the one that matches what you're doing right now</h4>
+          <p><b>Learn</b> opens every layer — the words, the reason, the delivery, the trap, the master move. This is your first week.</p>
+          <p><b>Drill</b> strips it to the script with the load-bearing phrases blanked out. Tap a blank to check yourself. Mark each beat <i>Got it</i> only when you can say it clean with the tablet in your hand.</p>
+          <p><b>Field</b> is large-type cue cards — the line and the one thing that beat has to accomplish. Nothing else. Built for a phone in your palm between contacts.</p>
+        </div>
+        <div class="card">
+          <span class="kicker">The three days</span>
+          <h4>Learn it in the order you'll be allowed to use it</h4>
+          <p><b>Day 1 — Beats 1–5.</b> Open, connect, problem, solution. You run these and hand off. Your only job is getting people to stop and stay.</p>
+          <p><b>Day 2 — Beats 6–10.</b> The ask, the buck-a-day frame, the tablet, the options ladder. This is where the money is decided.</p>
+          <p><b>Day 3 — Beats 11–13.</b> Payment, legal confirmation, and the close that keeps the donor past month two.</p>
+          <p>Switch tracks in the top bar to hide everything you haven't earned yet.</p>
+        </div>
+      </div>
+
+      <div class="callout good" style="margin-top:var(--s4)">
+        <svg viewBox="0 0 24 24"><path d="M12 22s8-4.5 8-11V5l-8-3-8 3v6c0 6.5 8 11 8 11Z"/><path d="m9 12 2 2 4-4"/></svg>
+        <div><b>Read the Accuracy &amp; Compliance section before you run this live.</b>
+        Three lines in this script state things that are not true — most importantly the promise that a donor "gets it back" in taxes. They're marked on the beats where they appear and corrected in full further down. Saying them costs you the donor, the chargeback, and eventually the badge.</div>
+      </div>
+    </section>
+
+    <!-- ===== PITCH ===== -->
+    <section class="sec" id="pitch">
+      <div class="sec-head">
+        <div class="eyebrow">The pitch</div>
+        <h2 class="sec-title">The thirteen beats</h2>
+        <p class="sec-sub">Each beat does exactly one job. Structure is fixed; wording flexes to the person in front of you. The order is load-bearing — a beat delivered out of sequence usually lands as pressure.</p>
+        <div class="flow" id="flow"></div>
+      </div>
+      <div id="beats"></div>
+    </section>
+
+    <!-- ===== OBJECTIONS ===== -->
+    <section class="sec" id="objections">
+      <div class="sec-head">
+        <div class="eyebrow">Objection handling</div>
+        <h2 class="sec-title">What they actually mean</h2>
+        <p class="sec-sub">Almost no objection is the sentence they said. Each one below gives the translation, the response, and what to do in the three seconds after. Never argue — agree, reframe, continue.</p>
+      </div>
+      <div class="obj-filters" id="obj-filters"></div>
+      <div class="grid" id="objs"></div>
+    </section>
+
+    <!-- ===== FUNDAMENTALS ===== -->
+    <section class="sec" id="fundamentals">
+      <div class="sec-head">
+        <div class="eyebrow">Field fundamentals</div>
+        <h2 class="sec-title">The part that isn't in the script</h2>
+        <p class="sec-sub">A perfect script delivered from a bad position, at the wrong angle, with flat energy, converts nothing. This is the layer new reps skip and veterans obsess over.</p>
+      </div>
+      <div class="grid two" id="fundamentals-grid"></div>
+    </section>
+
+    <!-- ===== MASTERY ===== -->
+    <section class="sec" id="mastery">
+      <div class="sec-head">
+        <div class="eyebrow">The master layer</div>
+        <h2 class="sec-title">When you already know the words</h2>
+        <p class="sec-sub">Everything here assumes the script is automatic. If you're still thinking about what comes next, this section will make you worse — go back to Drill.</p>
+      </div>
+      <div class="grid two" id="mastery-grid"></div>
+    </section>
+
+    <!-- ===== COMPLIANCE ===== -->
+    <section class="sec" id="compliance">
+      <div class="sec-head">
+        <div class="eyebrow">Accuracy &amp; compliance</div>
+        <h2 class="sec-title">The lines to fix before you run this</h2>
+        <p class="sec-sub">This script is effective. Parts of it are also inaccurate, and inaccuracy in fundraising is not a style problem — it produces cancellations, chargebacks, complaints to the charity, and personal liability for the rep who said it. Each item gives the exact swap.</p>
+      </div>
+      <div class="grid" id="compliance-grid"></div>
+    </section>
+
+    <!-- ===== AAR ===== -->
+    <section class="sec" id="review">
+      <div class="sec-head">
+        <div class="eyebrow">After-action review</div>
+        <h2 class="sec-title">Score the pitch you just ran</h2>
+        <p class="sec-sub">Do this within five minutes of a pitch that didn't close, while you still remember the moment it turned. <b>0</b> = skipped or broken, <b>1</b> = delivered but soft, <b>2</b> = clean. The lowest score is your homework, not the total.</p>
+      </div>
+      <div class="rub" id="rubric"></div>
+    </section>
+
+  </main>
+</div>
+
+<footer>
+  <b>The Doorstep Playbook</b> — an interactive training breakdown of a person-to-person fundraising pitch, built for reps on their first day and closers on their thousandth.
+  <br>Source material: a field-annotated canvassing script (Day 1 / Day 2 / Day 3 progression). Commentary, psychology, objection handling, and compliance notes added for training use.
+  <div class="legal">
+    Nothing here is legal, tax, or financial advice. Verify every statistic, retention figure, and tax statement against your organization's approved materials before using them with a donor. Organization names and programs referenced in the source script belong to their respective owners and appear here for training context only.
+    <br><br>© 2026 Holden Grove. All rights reserved.
+  </div>
+</footer>
+
+<!-- search surface -->
+<div class="scrim" id="scrim"></div>
+<div class="palette" id="palette" role="dialog" aria-modal="true" aria-label="Search the playbook">
+  <div class="palette-in">
+    <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+    <input id="q" type="text" placeholder="Search beats, objections, tactics…" autocomplete="off" spellcheck="false">
+    <span class="kbd">esc</span>
+  </div>
+  <div class="results" id="results"></div>
+</div>
+
+<!-- pacing timer -->
+<div class="timer" id="timer" role="status" aria-live="off">
+  <div class="timer-clock" id="clock">0:00</div>
+  <div class="timer-meta"><b id="timer-phase">Ready</b><span id="timer-hint">Target: 3:00–4:00 for a full pitch</span></div>
+  <button class="pill" id="timer-go">Start</button>
+  <button class="pill" id="timer-reset">Reset</button>
+  <button class="icon-btn" id="timer-close" aria-label="Close timer"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+/* ============================================================
+   DATA — the pitch
+   Script markup:  [[x]] = drill blank   {{X}} = stage direction
+                   ___   = fill-in-the-blank
+   ============================================================ */
+const BEATS = [
+{
+  id:"open", n:1, day:1, title:"The Opener", time:"3–5 sec",
+  job:"Stop the walk and get one verbal reply. Nothing else.",
+  script:[{lbl:"Say", t:"Hey, [[quick question]]! Have you heard of [[The Nature Conservancy]]?"}],
+  cue:"Get a sound out of them. Any sound.",
+  why:"<p>A question is far harder to ignore than a statement — it opens a loop the brain wants to close. <strong>“Quick”</strong> is a promise about time cost, and time is the real objection at second zero, not money.</p><p>A yes/no question is the cheapest possible first commitment. You are not asking them to care yet. You are asking them to make one sound, because a person who has spoken to you is dramatically less likely to walk off mid-sentence.</p>",
+  delivery:"<p>Step <strong>beside</strong> them, never into their path — blocking triggers the avoidance reflex before you've said a word. Smile first, talk second; the face lands before the audio does.</p><p>Volume up, pace relaxed. Land “quick question,” then take a half-beat of silence before the organization's name. That pause is what makes it a conversation instead of a recital.</p>",
+  trap:"<p>Walking at them, or standing in the lane they're already using. You'll read as an obstacle and they'll route around you on reflex.</p><p>Second: swallowing the organization's name. If it comes out mumbled, it sounds like a sales call, and they've already heard a thousand of those.</p>",
+  master:"<p>Read the walk speed and match it. A fast walker gets a shorter opener and a wider approach angle; someone strolling gets the warm version.</p><p>If they say “yes, I've heard of it,” do not re-explain — <strong>promote them</strong>: “Oh perfect, so you already know the good part.” You just made them an insider, and insiders stay.</p>"
+},
+{
+  id:"story", n:2, day:1, title:"Short Story", time:"5–8 sec",
+  job:"Answer “who are you and why should I care” in one breath, then hand the floor back.",
+  script:[{lbl:"Say", t:"We are one of the [[largest non-profits]] helping the environment and animals [[here and all around the world]], pretty cool, right?"}],
+  cue:"Credibility in one sentence. Then a tag question.",
+  why:"<p>Authority and scale in a single line. <strong>“Here and all around the world”</strong> is doing specific work: local makes it relevant, global makes it serious. Drop either half and the claim weakens.</p><p>“Pretty cool, right?” is a <strong>tag question</strong> — it invites a micro-yes. Each small agreement makes the next one cheaper. By the time you ask for money you want six yeses behind you, and this is the first.</p>",
+  delivery:"<p>Say it like a fact you're proud of, not a credential you're defending. Reps who sound like they're justifying the organization make the listener wonder what's wrong with it.</p><p>One breath. If you need two, you've added too much.</p>",
+  trap:"<p>Turning this into the organization's founding history. Length here is a signal — it tells them this conversation will take forever, and they'll start planning the exit while you talk.</p>",
+  master:"<p>Trade the generic scale line for one hyper-local proof point when you know the territory: “the oyster reefs down by the bay — that's us.” Local specificity beats global scale with anyone who lives there.</p>"
+},
+{
+  id:"cpr", n:3, day:1, title:"CPR — Connect, Personalize, Relate", time:"20–30 sec",
+  job:"Turn a stranger into a conversation, and qualify without it feeling like qualification.",
+  script:[
+    {lbl:"1 — Trust touch", t:"I don't want to be rude; my name is ___. [[What's your name?]] Nice to meet you!"},
+    {lbl:"2 — Relate", t:"I am from ___. [[Where are you from?]]"},
+    {lbl:"3 — Qualify", t:"You look very young; [[do you have any kids?]] You can adopt me! … You are like 26–27? Wow, you have a great secret!"}
+  ],
+  cue:"Name. Origin. Kids. Three questions, three answers — don't stack them.",
+  why:"<p>Names create obligation. Once you've exchanged names, leaving mid-conversation carries a social cost it didn't carry ten seconds earlier.</p><p>Shared origin is the strongest liking trigger there is — similarity, real or constructed, makes people say yes to people.</p><p>The third question is a <strong>compliment wearing a qualifier's coat</strong>. It flatters, it tests the age bracket the campaign requires, and it surfaces the emotional lever: children mean an inherited future, which is the entire argument for environmental giving.</p>",
+  delivery:"<p>Offer the handshake at the name exchange only if it's clearly welcome — read, don't assume. A nod works everywhere.</p><p>Laugh at your own “you can adopt me” line first. If you deliver it deadpan it reads as strange rather than warm.</p><p>Ask, wait, listen, respond. Three separate exchanges, not a form.</p>",
+  trap:"<p><strong>Interrogating.</strong> If it sounds like intake paperwork, the warmth evaporates and you've spent thirty seconds making it worse.</p><p><strong>Skipping CPR to save time.</strong> This is the beat that buys the next ninety seconds. Reps who cut it wonder why nobody stays for the problem.</p>",
+  master:"<p>Actually listen to the answers — they are your close material. Someone from a coastal town has a flooding story; someone who just moved here cares about the air. You are collecting the personalization you'll spend in Beat 5 and Beat 10.</p><p>Qualification is a filter, not a hoop. If they're outside the campaign's bracket, thank them warmly and release fast. Your scarce resource is contacts per hour, not politeness per contact.</p>",
+  flag:"<p>Physical touch requires consent you can read in advance, and comments about age and children land very differently depending on the person. Both lines are warm when calibrated and intrusive when recited. If someone stiffens, drop it and move to the problem immediately.</p>"
+},
+{
+  id:"problem", n:4, day:1, title:"The Problem", time:"25–35 sec",
+  job:"Create emotional stake — then relieve it before they can defend against it.",
+  script:[{lbl:"Say", t:"We don't want to take too much of your time, but let me ask — [[can you imagine not drinking water for a day?]] Well, that is the reality for more than 1 billion people that don't have access to clean drinking water. And what's worse is that if we don't do anything about it now, those numbers will double and almost triple over the next few years. [[Pretty crazy, right?]] But I am not here to make you sad, because for every problem there is always a… [[SOLUTION]]."}],
+  cue:"Slow down. This is the only slow beat in the pitch.",
+  why:"<p>“Can you imagine…” is a <strong>simulation prompt</strong>. It puts them inside the problem instead of beside it, and a felt scenario moves people that a statistic never will.</p><p>The escalation creates urgency. Then comes the release — <strong>“I am not here to make you sad”</strong> — a deliberate pattern interrupt that vents the pressure before it hardens into resistance. Guilt makes people escape; relief makes them listen.</p><p>The trailing <strong>“…SOLUTION”</strong> invites them to finish your sentence. That's participation, and a participant is not an audience.</p>",
+  delivery:"<p>Slow down and drop your volume slightly on “1 billion.” Quieter reads as more serious; loud reads as a pitch.</p><p>Full stop after “Pretty crazy, right?” Let them answer. The silence is doing work — it converts your monologue into their conversation.</p>",
+  trap:"<p><strong>Rushing.</strong> Reps get nervous in the heavy beat and speed up, which tells the listener none of it is real.</p><p><strong>Over-selling the misery.</strong> Piling on suffering produces escape, not generosity. One clear problem, then out.</p>",
+  master:"<p>Trade the global number for the local one whenever you have it. A problem on their street beats a problem on another continent every time.</p><p>Watch the face on “can you imagine.” If they go inward, you have them — take the full pause. If they glance away, cut the escalation and get to the solution now.</p>",
+  flag:"<p><strong>Verify both figures before you say them.</strong> “More than 1 billion” and especially “will double and almost triple over the next few years” need to match your organization's approved stat sheet. An escalation claim you can't source is the fastest way to lose a donor who looks it up that night — and the fastest way to lose the organization's credibility with everyone they tell.</p>"
+},
+{
+  id:"solution", n:5, day:1, title:"The Solution", time:"25–35 sec",
+  job:"Make the money feel like it turns into something physical.",
+  script:[{lbl:"Say", t:"Here at the Nature Conservancy, we [[build wells]] to provide clean water for those who need it the most. We [[plant trees]] in large cities to increase the quality of air and water. In Florida, our favorite project is the [[oysters' reefs]]. I don't know if you know that [[1 oyster filters 50 gallons of water a day]], so we build oyster reefs to protect us from floods and sea level rise. Pretty cool, right?"}],
+  cue:"Three images: wells, trees, reefs. The oyster fact gets the energy.",
+  why:"<p>Three concrete images beat any mission statement. People do not donate to “environmental stewardship” — they donate to a well, a tree, and a reef, because those can be pictured.</p><p>The oyster line is a <strong>sticky fact</strong>: surprising, specific, and re-tellable. A donor who repeats your fact at dinner has internalized the cause, and internalized donors don't cancel in month two.</p>",
+  delivery:"<p>Count the three on your fingers — the hand makes the list feel finite, which is reassuring after the problem beat.</p><p>Biggest energy on the oyster stat. It's the line they'll remember, so give it the delivery it deserves.</p>",
+  trap:"<p>Adding a fourth and a fifth program because you know them. Three is roughly the limit of what survives a sidewalk conversation, and the fourth actively erases the first.</p>",
+  master:"<p>Pick the program that matches their CPR answer instead of running all three. A parent gets the world their kids inherit. A coastal local gets floods and their own street. Someone new to the city gets trees and air. One tailored image outperforms three generic ones.</p>",
+  flag:"<p>Confirm the oyster filtration figure against approved materials — commonly cited numbers vary by species and water conditions. And phrase the reef benefit accurately: reefs <strong>reduce storm surge and erosion</strong>. They do not “protect us from sea level rise.” Overstating a program's effect is the kind of thing a donor with a science background will catch instantly.</p>"
+},
+{
+  id:"strike", n:6, day:2, title:"Close I — The Preemptive Strike", time:"15–20 sec",
+  job:"Make the ask before the wall goes up, and make it feel like a formality.",
+  script:[{lbl:"Say", t:"So, since you haven't run away from me or punched me, I'm pretty sure, [[like everyone else]], we can count on your support, right? Perfect — all I need is a [[blood sample, a hair sample, and your shoes]]. Hahaha, JK! How everyone has been supportive is with [[SUPER small electronic contributions]] that will make a huge impact. Let me show you very quickly! {{TURN AND BURN}}"}],
+  cue:"Assume the yes. Turn to the tablet as you say it.",
+  why:"<p>This is a <strong>presumptive close wrapped in a joke</strong>. The humor defuses the single highest-tension moment in the pitch — the ask — and the absurd request makes the real one feel microscopic by contrast. That's anchoring, run backwards and on purpose.</p><p><strong>“Like everyone else”</strong> and “how everyone has been supportive” is social proof doing the heavy lifting: you are not asking them to decide, you're telling them what people like them already do.</p><p><strong>Turn and burn</strong> is the physical half. Turning to the device moves you from asking to doing. The assumption of the sale lives in your body, not your sentence.</p>",
+  delivery:"<p>The joke has to land <em>as a joke</em>. Delivered flat, “all I need is a blood sample” reads as a genuine demand and the beat collapses.</p><p>Turn your body and the screen as you say “let me show you,” so the next beat has already begun. Never ask permission twice — the second ask cancels the first.</p>",
+  trap:"<p>Replacing the assumption with a request: “would you like to support us?” invites a no, and you will get one.</p><p><strong>The nervous pause.</strong> New reps ask, then wait for approval. That silence hands them the wheel and they will steer straight out of the conversation.</p>",
+  master:"<p>Calibrate the joke to the person. Someone in a hurry or plainly not in a joking mood gets the structure without the punchline: “here's how everyone's been helping.” The preemptive strike is the <strong>shape</strong> of the beat, not the gag inside it.</p>"
+},
+{
+  id:"buck", n:7, day:2, title:"The Buck-a-Day Frame", time:"35–45 sec",
+  job:"Shrink the monthly number into a daily one before it is ever spoken as a monthly one.",
+  script:[{lbl:"Say", t:"So, everyone has been SUPER supportive with something called a [[buck-a-day challenge]]. Imagine I give you 1 dollar and tell you to go crazy — what can you buy here in the States? Exactly, not much. One dollar for you and me in this country is nothing, but one dollar in other countries goes such a long way; it is the difference between life and death. And if you think about it, one dollar every day, at the end of the month — [[how much is it? 30, 40?]] For us that's nothing. For these communities, it's an entire month of support! Isn't that amazing?"}],
+  cue:"Hold up one finger. Let them do the multiplication out loud.",
+  why:"<p>Pennies-a-day reframing is the oldest reliable price-minimization device in fundraising, and it works because a dollar sits <strong>below the threshold where people run a budget calculation</strong>. Thirty dollars gets evaluated. One dollar gets waved through.</p><p>Asking <em>them</em> to do the multiplication — “how much is it? 30, 40?” — is the sharpest move in the beat. A number that comes out of their own mouth doesn't get argued with, because arguing with it means arguing with themselves.</p>",
+  delivery:"<p>Hold up one finger on “1 dollar.” The visual anchors the unit.</p><p>Then <strong>stop talking</strong> and let them answer the multiplication. If you fill that silence you've taken the number back and it becomes your price again.</p>",
+  trap:"<p>Doing the math for them. The moment you say “so that's thirty dollars a month,” you've converted their small number into your big one.</p><p>Second: letting the frame drift into a lecture about the cost of living abroad. The frame is the dollar. Everything else is decoration.</p>",
+  master:"<p>When someone's moving fast, cut everything except the dollar, the multiplication, and the impact. The beat survives at a third of its length; it does not survive losing the self-generated number.</p>",
+  flag:"<p><strong>The script's tax lines are wrong and must be cut.</strong> “Saving lives and saving money” and any version of “you get it back in your taxes” misstate how deductions work. A donation is <strong>tax deductible</strong> — it may reduce taxable income for donors who itemize, and most filers take the standard deduction and receive no tax benefit at all. Say: “It's 100% tax deductible and we email you the receipt for your records.” Never promise a tax outcome you can't guarantee — a donor who discovers the difference cancels, disputes the charge, and complains to the charity.</p>"
+},
+{
+  id:"ipad", n:8, day:2, title:"Close II — The Tablet", time:"30–40 sec",
+  job:"Move from talking to typing. Take the low-risk information first.",
+  script:[
+    {lbl:"Say", t:"Let me show you! Have you [[shopped on Amazon]] before? We use the same encryption and security. The first thing we'll do is [[connect you to the charity]] — so, what's a good email?"},
+    {lbl:"Then collect", t:"{{PHONE NUMBER}} {{FULL NAME}} {{BIRTHDAY}}"}
+  ],
+  cue:"Email first. Never the card. Screen faces them the whole time.",
+  why:"<p>The Amazon comparison <strong>borrows trust</strong> from a brand they already extend it to. You are not asking them to trust a stranger with a tablet; you're asking them to trust something they did last Tuesday.</p><p>“Connecting you to the charity” reframes data entry as <strong>enrollment</strong>, not payment. Nobody guards their email the way they guard a card.</p><p>Email → phone → birthday is a deliberate commitment ladder. Each field entered raises the cost of abandoning, because people stay consistent with what they've already started.</p>",
+  delivery:"<p>Keep the screen angled toward them the entire time. A hidden screen destroys trust faster than any wrong word.</p><p>Type while they talk, and repeat each entry back. The read-back doubles as accuracy and as proof you're not entering something else.</p>",
+  trap:"<p>Asking for the card before the email. You skipped the ladder and turned enrollment into a transaction.</p><p>Turning the screen away “just to fix something.” They will read it as concealment, because it is.</p>",
+  master:"<p>Narrate what you're typing. Silence while you tap is the exact gap where doubt grows — fill it with “…and that connects your receipt to your email, so everything's in one place.”</p>",
+  flag:"<p>The security comparison has to actually be true of your processor. And birthday collection needs a real, stated reason — it's normally age verification for the donation agreement. If they ask, say that plainly. Dodging a data question is how a sale becomes a complaint.</p>"
+},
+{
+  id:"rehash", n:9, day:2, title:"Rehash — The Reset", time:"5–8 sec",
+  job:"Reward the commitment they just made, before asking for the next one.",
+  script:[{lbl:"Say", t:"You're awesome! I want to stop just to say [[thank you]]. It is [[people like you]] that want to make a difference."}],
+  cue:"Actually stop. Eye contact. No agenda for five seconds.",
+  why:"<p>A sincere thank-you mid-process resets the emotional temperature right before the money beat, and it does something more useful than that: it <strong>assigns them a label</strong> — “people like you that want to make a difference.” People behave consistently with labels they've accepted, and they accepted this one by not objecting to it.</p>",
+  delivery:"<p>Stop typing. Look up. This is the only beat in the pitch with no agenda, and it only works if that's genuinely true in the moment.</p>",
+  trap:"<p>Saying it while still tapping the screen. Then it's filler, and filler in a money conversation reads as manipulation — which, delivered that way, is what it is.</p>",
+  master:"<p>Use their name. And mean it — this beat is doing identity work, and people are extremely good at detecting performance in gratitude. If you can't say it sincerely, say something shorter that you can.</p>"
+},
+{
+  id:"ladder", n:10, day:2, title:"The Options Ladder — Yes Train", time:"45–60 sec",
+  job:"Anchor high, descend, and let each “no” become the yes at the bottom.",
+  script:[
+    {lbl:"Frame", t:"This is my favorite part, because [[you choose how much impact]] you will make. We have different options, all of them tax deductible — all that matters is that it comes from the bottom of your heart. {{SHOW THE TABLET}}"},
+    {lbl:"Rung 1 — Annual", t:"This is the first option: it's an [[annual]] option, and a lot of [[doctors and business owners]] love this one — people who want to help the entire year. And for people named ___, this is your option, right?"},
+    {lbl:"Rung 2 — Quarterly", t:"This is our [[most popular]] option: it's 4 times a year, today until ___. You're already helping 3 months in advance; this one is also tax deductible and works better, right? Amazing!"},
+    {lbl:"Rung 3 — Monthly", t:"[[No worries!]] We can start with the smallest option — it's a very tiny, tiny one. It's month-to-month and 100% tax deductible. {{YES TRAIN}}"}
+  ],
+  cue:"Never skip a rung. Present, pause, 'No worries!', step down.",
+  why:"<p>This is <strong>door-in-the-face</strong> with a descending anchor. Declining the annual makes the monthly feel like a concession <em>you</em> made, which triggers reciprocal concession — they meet you at the bottom rather than walking.</p><p>“Doctors and business owners” is aspirational social proof; “our most popular” is consensus proof. Different people are moved by different crowds, so the ladder serves both on the way down.</p><p><strong>“No worries!”</strong> after each decline is the mechanism that keeps the train moving: it sets the cost of saying no to zero, so they keep saying it comfortably until they're at an option they'll say yes to.</p>",
+  delivery:"<p>Present the rung, <strong>pause</strong>, let them decline, warm it immediately, step down. The pause is the entire beat — a ladder run without pauses is just a price list.</p><p>Never editorialize the price. The second you say “I know that's a lot,” it becomes a lot.</p>",
+  trap:"<p><strong>Jumping straight to monthly because it feels kinder.</strong> It isn't kinder, it's expensive: you lose every donor who would have taken a higher rung, and you destroy the concession dynamic that makes monthly feel like a favor to you rather than a cost to them.</p><p>Apologizing for the annual figure. If you flinch at it, they will too.</p>",
+  master:"<p>Watch which rung produces the <strong>pause</strong>. Hesitation at quarterly means stop descending — stay there, stay quiet, and let them talk themselves into it. The descent is a read, not a script; reps who run it automatically leave most of the revenue on the ladder.</p>",
+  flag:"<p>“For people named ___, this is your option, right?” is fill-in-the-blank flattery. Fine as warmth — but it cannot become a factual claim about what people with that name actually do. Keep every stated fact true; charm is free, invented statistics are not.</p>"
+},
+{
+  id:"payment", n:11, day:3, title:"Payment &amp; Welcome Package", time:"20–30 sec",
+  job:"Take the card in exactly the same tone you took the email.",
+  script:[{lbl:"Say", t:"This next part is for you: you can use [[debit or credit]], and both are tax deductible. {{ENTER CARD}} We send you a [[welcome package]] and all the impact you're making — what's a good address for you? Great."}],
+  cue:"Flat, procedural, warm. Don't change your voice at 'card'.",
+  why:"<p>The card request is bundled between a benefit (welcome package) and an ordinary logistics question (address), so the highest-friction moment never gets to stand alone as its own event. Sandwiched requests feel like process; isolated requests feel like a decision.</p>",
+  delivery:"<p>Same tone, same pace, same warmth as the email field. Any change in your voice at “card” tells them this is the part they should be nervous about.</p><p>Read the amount, the frequency, and the first charge date out loud before submitting.</p>",
+  trap:"<p><strong>Hesitating.</strong> Your hesitation becomes their hesitation, instantly and completely. If you're not comfortable asking for a card, that discomfort is the thing to practice, not the words.</p>",
+  master:"<p>Hand them the device for card entry when the processor allows it. Self-entry converts better, feels safer, and materially reduces disputes later.</p>",
+  flag:"<p>Never enter card details for someone who hasn't clearly agreed to the amount and frequency, and never handle a physical card in a way you couldn't explain to a supervisor. Say the numbers aloud before you submit. This is the moment where a sloppy rep creates a fraud complaint out of a willing donor.</p>"
+},
+{
+  id:"legal", n:12, day:3, title:"The Legal Page", time:"30–45 sec",
+  job:"Confirm consent clearly enough that it holds — and that they don't cancel next week.",
+  script:[{lbl:"Say", t:"This is the legal page, to make sure you understood everything and all was clear. You understand that this is a [[monthly / quarterly / annual]] contribution. Today we will process the first contribution. Many donors stay with us for years because they love what we do; all we ask is that you stay close to [[12–18 months]]. You understand [[this is not a one-time donation]], and everything will be sent to your email. Lastly, I'm showing you [[my ID]]."}],
+  cue:"Slow. Checkpoint by checkpoint. Get an audible yes on 'recurring'.",
+  why:"<p>Explicit confirmation of recurrence is what converts a sale into a <strong>retained donor</strong>. Every skipped confirmation here shows up four weeks later as a cancellation or a chargeback.</p><p>Showing ID at the end rather than the start is a deliberate trust-closer — it reads as openness instead of defensiveness, and it's the last thing they remember about your legitimacy.</p>",
+  delivery:"<p>Slow down. You've already won, which is exactly why reps speed up here — and why this beat produces most of the month-two losses.</p><p>Get an <strong>audible “yes”</strong> on the recurring line. A nod is not consent you can point to later.</p>",
+  trap:"<p>Racing the legal page to protect the sale. You are not protecting it; you are making it fragile. A donor who didn't fully register “recurring” is a chargeback with a delay on it.</p>",
+  master:"<p>Slow down <em>more</em> than feels necessary and watch their face on the recurrence line. Any flicker of surprise, stop and re-explain. A donor who leaves fully informed is worth several who leave confused.</p>",
+  flag:"<p><strong>Three fixes, and they are not optional.</strong></p><p><strong>1. Cut “after 12 months you get it back in your taxes.”</strong> It is false. Say: “It's 100% tax deductible — we'll email your receipt, and your tax situation is between you and your accountant.”</p><p><strong>2. Don't state “average donors stay 3–5 years”</strong> unless your organization publishes that figure. If you can't source it, say “many donors stay with us for years.”</p><p><strong>3. “All we ask is 12–18 months” is an expectation, not a contract.</strong> The donor can cancel at any time, and they need to understand that. Implying they can't is a misrepresentation — and when they find out, the complaint goes to the charity with your name on it.</p><p>This is the highest-risk beat in the entire script. Clarity here isn't a compliance chore; it's the retention strategy.</p>"
+},
+{
+  id:"consolidation", n:13, day:3, title:"Consolidation", time:"10–15 sec",
+  job:"Leave them feeling like a good person, not a customer.",
+  script:[{lbl:"Say", t:"From the bottom of my heart, we just want to genuinely say thank you! For being willing to help these families — [[we are just a voice for them]], and you made a huge difference today. So once again, thank you so much!"}],
+  cue:"Device down. Both feet planted. Slower than everything before it.",
+  why:"<p>The <strong>peak–end rule</strong>: people judge an experience by its most intense moment and its ending, not its average. A strong ending is what protects the donation from next-morning regret — which is the single most common cause of a first-month cancellation.</p><p>“We are just a voice for them” moves the credit off you and onto them. They didn't buy something from a stranger; they did something generous.</p>",
+  delivery:"<p>Put the device away first. Plant both feet. Say it slower than anything else in the pitch — the change of pace is what makes it read as sincere rather than scripted.</p>",
+  trap:"<p>Already scanning for the next prospect while you thank them. They will see it, and the entire conversation retroactively becomes a transaction they were on the wrong end of.</p>",
+  master:"<p>Give them one line to repeat to somebody else — the oyster fact works perfectly here. A donor who tells the story that evening has converted themselves from a payment into a supporter, and supporters don't cancel.</p>"
+}
+];
+
+/* ============================================================
+   DATA — objections
+   ============================================================ */
+const OBJECTIONS = [
+{cat:"Money", q:"“I don't have any money.”",
+ means:"Almost never literal. It means “not at this price” or “you haven't convinced me yet.”",
+ say:"Totally fair — and honestly, that's exactly why the smallest option is so small. It's a dollar a day, less than a coffee. And if even that's too much right now, I completely get it.",
+ then:"<b>Then stop talking.</b> Give it a full three seconds. A large share of people self-correct in that silence, because “I have no money” is uncomfortable to leave standing. If they hold, release them warmly — you'll need this block again tomorrow."},
+{cat:"Money", q:"“That's too much.”",
+ means:"Not an objection. This is the ladder working exactly as designed.",
+ say:"No worries! We can go one step down — this one's a lot smaller.",
+ then:"<b>Descend one rung, never two.</b> Dropping two rungs at once tells them the prices were arbitrary, and everything you said above becomes negotiable."},
+{cat:"Time", q:"“I'm in a hurry.”",
+ means:"Usually true. It's a statement about time, not about the cause.",
+ say:"Perfect — I only need sixty seconds and I talk fast. Walk with me?",
+ then:"<b>Then actually be fast, and honor the sixty seconds.</b> Cut to problem, solution, ask. If you blow past the time you promised, you've proven you can't be trusted on anything else you said."},
+{cat:"Trust", q:"“I don't give my card to people on the street.”",
+ means:"Rational and basically correct. Do not argue with it.",
+ say:"Honestly? That's smart. Here's my ID, here's my badge, and here's the organization's site right here on the screen — same form, same encryption.",
+ then:"<b>Show, don't persuade.</b> Hand over the ID, let them look. If they'd rather donate from their own phone, let them — a donor who feels safe converts later; a donor you pressured disputes the charge."},
+{cat:"Trust", q:"“Is this legit? Are you actually a charity?”",
+ means:"A fair question they've earned the right to ask.",
+ say:"Completely fair question. Here's my ID and badge, here's the organization's page, and everything I've said is on their site — take a second and look.",
+ then:"<b>Never act offended.</b> Wounded pride reads as guilt. Calm, open, documented — that's the whole answer."},
+{cat:"Trust", q:"“How much of my money actually goes to the cause?”",
+ means:"An informed donor. Treat this as a buying signal, not an attack.",
+ say:"Great question — that number is published, let me show you where.",
+ then:"<b>Use the real figure or none at all.</b> If you don't know it, say you don't know it and show them where it's published. A guessed percentage is the one lie that ends careers, because it's trivially checkable."},
+{cat:"Trust", q:"“Are you paid to do this?”",
+ means:"Testing whether you'll be honest about something slightly awkward.",
+ say:"I am — this is my job. It's how the organization reaches people who'd never open a letter about it.",
+ then:"<b>Answer in one sentence and move on.</b> Lying here is fatal; over-explaining is nearly as bad. Own it and continue."},
+{cat:"Stall", q:"“Send me information / I'll do it online.”",
+ means:"Politeness. This converts almost never, and both of you know it.",
+ say:"I love that — and I'd rather not waste the paper, so let me just connect you right here and email you everything. Takes a minute.",
+ then:"<b>Keep moving to the tablet as you say it.</b> If they insist, give them the real site and release warmly — a donor who goes home and gives is still a donor."},
+{cat:"Stall", q:"“I'll do it next month.”",
+ means:"A soft no wearing a calendar.",
+ say:"I get it. The only thing is, I'm only here today — and there's no commitment beyond what you pick, you can change it any time.",
+ then:"<b>Ask once, then respect it.</b> Repeating an urgency line you already used turns a maybe into a complaint."},
+{cat:"Stall", q:"“I need to ask my husband / wife / partner.”",
+ means:"Either genuine, or a socially safe exit. Find out which — kindly.",
+ say:"Totally respect that. Can I ask — is it the amount, or the decision itself? Because the smallest option is about a dollar a day.",
+ then:"<b>If it's the amount, step down the ladder.</b> If it's genuinely a joint decision, believe them and leave the door open. Pushing past a stated partner is how you become the story they tell about pushy canvassers."},
+{cat:"Already give", q:"“I already donate to another organization.”",
+ means:"This is your best prospect on the block. They are a proven giver.",
+ say:"That's amazing, seriously — most people don't do anything at all. Can I ask which one?",
+ then:"<b>Relate first, then differentiate on the local project.</b> Never criticize the other charity; you'd be insulting a decision they're proud of. “Different problem, same instinct” is the whole pivot."},
+{cat:"Not my thing", q:"“I don't believe in climate change.”",
+ means:"An identity position. You will not move it on a sidewalk and you shouldn't try.",
+ say:"Fair enough — honestly, most of what we do here is clean drinking water and keeping the streets from flooding.",
+ then:"<b>Pivot to water and flooding, which aren't ideological.</b> Debate costs you the contact and the next three minutes. Reframe once; if it doesn't take, release warmly."},
+{cat:"Not my thing", q:"“Not interested.” (mid-walk)",
+ means:"Reflex. Most people say this before processing a single word you said.",
+ say:"No worries — have a great day!",
+ then:"<b>One re-hook maximum, and only if they slowed down.</b> Chasing a walk-away burns the whole territory: the people watching you chase are your next twenty contacts."},
+{cat:"Process", q:"“Why do you need my birthday?”",
+ means:"A legitimate data question. Dodging it converts a sale into a complaint.",
+ say:"Age verification for the donation agreement — that's all it's used for.",
+ then:"<b>Say the real reason, plainly.</b> If you don't know why a field exists, ask your manager before your next shift instead of improvising."},
+{cat:"Process", q:"“Can I just give you cash?”",
+ means:"They want to help and avoid the recurring commitment.",
+ say:"I appreciate that — but I can't take cash, because then there's no receipt with your name on it and nothing's trackable for you.",
+ then:"<b>Never take cash.</b> No exceptions, no matter how convincing the reason. This is the single fastest way to end a canvassing job."},
+{cat:"Process", q:"“Can I cancel any time?”",
+ means:"They are close. This is a final safety check, not resistance.",
+ say:"Yes — any time. You call or email and it stops, no questions.",
+ then:"<b>Say yes clearly and without hedging.</b> Hedging here produces chargebacks, because a donor who suspects they're trapped stops the charge at the bank instead of calling the charity."}
+];
+
+/* ============================================================
+   DATA — fundamentals / mastery / compliance / rubric
+   ============================================================ */
+const FUNDAMENTALS = [
+{k:"Position", t:"Stand beside, never in front", b:"<p>Approach at roughly 45° from the side, a full arm's length back, with your body angled the same direction they're walking. Blocking a path triggers a physical avoidance reflex that fires before they've processed a word.</p><p>Open hands, visible. Tablet held low, not brandished. You want to read as a person who's about to say something, not an obstacle to solve.</p>"},
+{k:"Energy", t:"Your state is the product", b:"<p>People are not deciding about oysters. They are deciding whether the next four minutes with you will be pleasant. Flat energy makes the same script convert at a fraction of the rate.</p><p>Energy is generated, not summoned: stand up straight, keep moving between contacts, and never pitch from a seated slump. The eleventh hour of a shift is the one that separates people who make quota from people who don't.</p>"},
+{k:"Rejection", t:"Seven seconds, then next", b:"<p>Rejection is a rate, not a verdict. At a normal conversion rate the overwhelming majority of contacts say no, which means <strong>no is the job</strong> and yes is the bonus.</p><p>Build a reset ritual: after a bad one, take seven seconds — breathe out, roll the shoulders, physically turn toward fresh foot traffic — and go again. Reps who carry contact eleven into contact twelve lose both.</p>"},
+{k:"Numbers", t:"Control contacts, not closes", b:"<p>You do not control who says yes. You control how many people you talk to, and that is the only number that reliably moves your results.</p><p>Track it: contacts → full pitches → closes. When results dip, one of those three ratios broke, and knowing which one turns a bad week into a specific fix instead of a mood.</p>"},
+{k:"Recovery", t:"When the pitch dies mid-beat", b:"<p>If you lose the thread, never restart from the top — restarting announces that you're reciting. Jump to the nearest live beat and keep the conversation moving forward.</p><p>Universal recovery line: <em>“Anyway — the reason I stopped you…”</em> It works from any point in the pitch and resets attention without resetting the conversation.</p>"},
+{k:"Ethics", t:"The line you don't cross", b:"<p>Every technique in this playbook is a way of holding attention long enough to make a real case. None of them is a licence to make someone believe something false.</p><p>Simple test: <strong>would this donor be glad they said yes if they knew everything you know?</strong> If yes, you did your job. If no, you didn't make a sale — you made a chargeback, a complaint, and a person who will never give to anyone at a table again.</p>"}
+];
+
+const MASTERY = [
+{k:"Tonality", t:"Three tones, and when to use each", b:"<p><strong>Curious</strong> carries Beats 1–3 — rising inflection, genuine interest, low stakes. <strong>Concerned</strong> carries Beat 4 — slower, quieter, weightier. <strong>Certain</strong> carries Beats 6–12 — flat, warm, procedural, no upward inflection anywhere near a number.</p><p>The most common veteran flaw is running the whole pitch in one tone. The pitch is a piece of music; one dynamic is noise.</p>"},
+{k:"Silence", t:"The pause is the technique", b:"<p>Three pauses decide most outcomes: after “Pretty crazy, right?”, after the multiplication question, and after each rung of the ladder. In all three, the next person to speak loses ground.</p><p>Practise holding a four-second silence without filling it. It will feel like ten. It is the highest-leverage skill in this document and it takes about a week to build.</p>"},
+{k:"Reading", t:"Diagnose by where they leave", b:"<p>Track <em>which beat</em> you lose people on, not just how many you lose.</p><p>Losing them at 1–2 is an approach problem — angle, energy, opener. At 4–5 it's a relevance problem — you're not tailoring to the CPR answers. At 6–7 it's a nerve problem — you're asking instead of assuming. At 10 it's a pause problem — you're descending the ladder too fast to let anyone stop you.</p>"},
+{k:"Flex", t:"Break the wording, never the structure", b:"<p>Veterans earn the right to rewrite lines. Nobody earns the right to skip beats. Every beat is load-bearing: cut CPR and the close has no personalization; cut the rehash and the ladder feels transactional; cut the legal page and you build a chargeback.</p><p>The test for any improvisation: <em>does this beat still do its job?</em> If yes, your version is fine. If it just felt more comfortable to say, you cut a beat and called it style.</p>"},
+{k:"Coaching", t:"Running a rookie through Day 1–3", b:"<p><strong>Day 1:</strong> they run Beats 1–5 only and hand off to you. Debrief on approach angle and whether people stopped — nothing else. Do not correct their wording yet.</p><p><strong>Day 2:</strong> add 6–10. Drill the ladder on the walk between blocks until “No worries!” is reflex. Most rookies need fifty reps before the descent stops sounding apologetic.</p><p><strong>Day 3:</strong> add 11–13 and shadow a full close. Then the hard one — make them say the corrected tax line out loud ten times, because the wrong version is the one that spreads through a crew fastest.</p>"},
+{k:"Slump", t:"What to change first", b:"<p>In a slump, do not rewrite the pitch. Check in order: contacts per hour, then approach angle, then energy at the opener, then whether you're still pausing.</p><p>Nine times out of ten it's contacts per hour. A rep in a slump talks to fewer people, gets fewer yeses, and concludes the script stopped working. The script did not stop working.</p>"}
+];
+
+const COMPLIANCE = [
+{sev:"critical", beat:"Beats 7 &amp; 12", claim:"“You get it back in your taxes.” / “Saving lives and saving money.”",
+ why:"False as stated. A charitable donation is <strong>tax deductible</strong>, not refunded. It reduces taxable income only for donors who itemize — and the majority of US filers take the standard deduction and receive no tax benefit whatsoever. A donor told they'd “get it back” and who then doesn't will cancel, dispute, and complain.",
+ fix:"“It's 100% tax deductible — we'll email you the receipt for your records, and your tax situation is between you and your accountant.”"},
+{sev:"critical", beat:"Beat 12", claim:"“All we ask is that you stay close to 12–18 months.”",
+ why:"Fine as a stated hope, dangerous if it implies obligation. The donor can cancel at any time and needs to understand that. Implying a lock-in is a misrepresentation, and it converts ordinary cancellations into complaints against the charity.",
+ fix:"“We hope you'll stay with us at least a year — and you can change or cancel any time, just call or email.”"},
+{sev:"high", beat:"Beat 12", claim:"“Average donors stay 3–5 years.”",
+ why:"A specific retention statistic stated to a donor. If the organization doesn't publish it, you invented it — and a made-up number in the consent beat is the worst possible place for one.",
+ fix:"Use the published figure if there is one. Otherwise: “A lot of our donors stay with us for years.”"},
+{sev:"high", beat:"Beat 4", claim:"“Those numbers will double and almost triple over the next few years.”",
+ why:"An unsourced escalation claim. Water-scarcity projections exist, but they're specific, dated, and conditional — not “double and almost triple in a few years.” Anyone who checks that night finds nothing supporting it.",
+ fix:"Use the exact projection from your organization's approved stat sheet, with its timeframe. If you don't have one, drop the escalation and keep the current figure."},
+{sev:"medium", beat:"Beat 5", claim:"“Reefs protect us from floods and sea level rise.”",
+ why:"Overstates the mechanism. Oyster reefs reduce wave energy, storm surge, and shoreline erosion. They do not hold back sea level rise, and a donor with any science background will hear the difference immediately.",
+ fix:"“Reefs break up wave energy and slow down erosion, so storm surge does less damage to the shoreline.”"},
+{sev:"medium", beat:"Beat 5", claim:"“1 oyster filters 50 gallons of water a day.”",
+ why:"Widely cited, but figures vary by species, temperature, and season, and some organizations use a lower number. It's a great fact — use the version your organization actually stands behind.",
+ fix:"Confirm the approved figure and cite it as an “up to” where the organization does."},
+{sev:"medium", beat:"Beat 3", claim:"Age and children questions, and the “trust touch.”",
+ why:"Effective when calibrated, intrusive when recited. Commentary on someone's age or family lands very differently depending on who they are, and uninvited touch is a complaint waiting to happen.",
+ fix:"Read the person. Drop either element the moment you see a flinch, and move straight to the problem beat."},
+{sev:"medium", beat:"Beat 8", claim:"“We use the same encryption and security as Amazon.”",
+ why:"Only say this if it is actually true of your payment processor. A security claim you can't substantiate is a direct misrepresentation in the exact moment they're deciding to trust you with a card.",
+ fix:"“Payments run through [processor], the same encrypted checkout most online stores use.” Know the real answer before your shift."}
+];
+
+const RUBRIC = [
+ {n:"Approach &amp; opener", h:"Did they stop, and did you get a verbal reply?"},
+ {n:"Credibility", h:"One breath, tag question, no history lecture?"},
+ {n:"CPR", h:"Name, origin, qualifier — as conversation, not intake?"},
+ {n:"Problem", h:"Did you slow down and actually pause?"},
+ {n:"Solution", h:"Three images, tailored to their CPR answers?"},
+ {n:"Preemptive strike", h:"Assumed the yes — or asked permission?"},
+ {n:"Buck-a-day", h:"Did <em>they</em> say the monthly number, or did you?"},
+ {n:"Tablet", h:"Email first, screen visible, narrated?"},
+ {n:"Rehash", h:"Did you genuinely stop, or say it while typing?"},
+ {n:"Options ladder", h:"Every rung, with a real pause on each?"},
+ {n:"Payment", h:"Same tone as the email field — no flinch?"},
+ {n:"Legal page", h:"Audible yes on recurring, accurate tax line?"},
+ {n:"Consolidation", h:"Device down, unhurried, no scanning for the next one?"}
+];
+
+/* ============================================================
+   APP
+   ============================================================ */
+const $ = (s,r=document)=>r.querySelector(s);
+const $$ = (s,r=document)=>[...r.querySelectorAll(s)];
+const KEY = "hg-p2p-playbook-v1";
+const DAYS = {1:"Day 1",2:"Day 2",3:"Day 3"};
+const PACE = [[0,"Opener"],[4,"Short story"],[12,"CPR"],[40,"Problem"],[72,"Solution"],
+  [105,"Preemptive strike"],[123,"Buck-a-day"],[163,"Tablet"],[198,"Rehash"],[205,"Options ladder"],
+  [257,"Payment"],[282,"Legal page"],[320,"Consolidation"],[333,"Complete"]];
+
+let S = {mastery:{}, rubric:{}, theme:null, mode:"learn", track:"all"};
+try{ const raw = localStorage.getItem(KEY); if(raw) S = Object.assign(S, JSON.parse(raw)); }catch(e){}
+const save = ()=>{ try{ localStorage.setItem(KEY, JSON.stringify(S)); }catch(e){} };
+
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const strip = s => String(s).replace(/<[^>]+>/g," ").replace(/\[\[|\]\]|\{\{|\}\}/g,"").replace(/\s+/g," ").trim();
+
+/* ---------- script markup renderer ---------- */
+function renderScript(t){
+  return t
+    .replace(/\{\{(.+?)\}\}/g, (m,x)=>`<span class="stage">${x}</span>`)
+    .replace(/\[\[(.+?)\]\]/g, (m,x)=>`<span class="blank">${x}</span>`)
+    .replace(/___/g, `<span class="beat-fill"></span>`);
+}
+
+/* ============================================================
+   RENDER
+   ============================================================ */
+const LAYERS = [
+  ["why","Why it works"],["delivery","How to deliver it"],["trap","Rookie trap"],
+  ["master","Master move"],["flag","Accuracy flag"]
+];
+
+function beatHTML(b,i){
+  const layers = LAYERS.filter(([k])=>b[k]).map(([k,label])=>`
+    <div class="layer" data-k="${k}">
+      <button class="layer-top" aria-expanded="false">
+        <span class="layer-dot"></span>${label}
+        <span class="chev"><svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></span>
+      </button>
+      <div class="layer-body" inert><div><div class="layer-inner">${b[k]}</div></div></div>
+    </div>`).join("");
+
+  const scripts = b.script.map(s=>`
+    <div class="script"><span class="script-lbl">${s.lbl}</span>${renderScript(s.t)}</div>`).join("");
+
+  const m = S.mastery[b.id]||0;
+  return `<article class="beat" id="beat-${b.id}" data-id="${b.id}" data-day="${b.day}" data-mastery="${m}" style="animation-delay:${Math.min(i*35,250)}ms">
+    <button class="beat-top" aria-expanded="false" aria-controls="body-${b.id}">
+      <span class="beat-idx">${b.n}</span>
+      <span class="beat-head">
+        <span class="beat-title">${b.title} <span class="tag day${b.day}">${DAYS[b.day]}</span> <span class="tag time">${b.time}</span></span>
+        <span class="beat-job">${b.job}</span>
+      </span>
+      <span class="beat-meta"><span class="chev"><svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></span></span>
+    </button>
+    <div class="beat-body" id="body-${b.id}" inert><div><div class="beat-inner">
+      ${scripts}
+      <div class="beat-cue"><b>This beat's job</b>${b.cue}</div>
+      <div class="drill-tools">
+        <button class="pill" data-act="reveal">Reveal all</button>
+        <button class="pill" data-act="hide">Hide again</button>
+      </div>
+      <div class="layers">${layers}</div>
+      <div class="mastery">
+        <span class="mastery-lbl">Can you run this cold?</span>
+        <button class="pill" data-m="1" data-v="1" aria-pressed="${m===1}">Still learning</button>
+        <button class="pill" data-m="2" data-v="2" aria-pressed="${m===2}">Got it</button>
+      </div>
+    </div></div></div>
+  </article>`;
+}
+
+function renderBeats(){
+  $("#beats").innerHTML = BEATS.map((b,i)=>beatHTML(b,i)).join("");
+  $("#flow").innerHTML = BEATS.map((b,i)=>
+    `<button class="flow-step" data-goto="${b.id}"><i>${b.n}</i>${b.title.replace(/ —.*/,"")}</button>` +
+    (i<BEATS.length-1?`<span class="flow-arrow"><svg viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></span>`:"")
+  ).join("");
+}
+
+function renderRail(){
+  const secs = [["start","Start here"],["pitch","The pitch"]];
+  let h = `<div class="seg tracks rail-tracks" role="group" aria-label="Training track">
+      <div class="seg-thumb"></div>
+      <button data-track="all" aria-pressed="true">All</button>
+      <button data-track="1">Day 1</button>
+      <button data-track="2">Day 2</button>
+      <button data-track="3">Day 3</button>
+    </div>`;
+  h += `<div class="rail-h">Guide</div>` + secs.map(([id,t])=>
+    `<button class="nav-item" data-goto="${id}"><span class="nav-num">•</span><span class="nav-label">${t}</span></button>`).join("");
+  h += `<div class="rail-h">The thirteen beats</div>` + BEATS.map(b=>
+    `<button class="nav-item" data-goto="${b.id}" data-beat="${b.id}" data-day="${b.day}" data-mastery="${S.mastery[b.id]||0}">
+      <span class="nav-num">${b.n}</span><span class="nav-label">${b.title.replace(/ —.*/,"")}</span><span class="nav-day">D${b.day}</span>
+    </button>`).join("");
+  h += `<div class="rail-h">Reference</div>` + [["objections","Objection handling"],["fundamentals","Field fundamentals"],
+    ["mastery","The master layer"],["compliance","Accuracy &amp; compliance"],["review","After-action review"]]
+    .map(([id,t])=>`<button class="nav-item" data-goto="${id}"><span class="nav-num">•</span><span class="nav-label">${t}</span></button>`).join("");
+  $("#rail").innerHTML = h;
+}
+
+function renderObjections(){
+  const cats = [...new Set(OBJECTIONS.map(o=>o.cat))];
+  $("#obj-filters").innerHTML = `<button class="pill" data-cat="all" aria-pressed="true" data-v="2">All</button>` +
+    cats.map(c=>`<button class="pill" data-cat="${c}" aria-pressed="false">${c}</button>`).join("");
+  $("#objs").innerHTML = OBJECTIONS.map((o,i)=>`
+    <div class="obj" data-cat="${o.cat}" id="obj-${i}">
+      <button class="obj-top" aria-expanded="false">
+        <span class="tag">${o.cat}</span>
+        <span class="obj-q">${o.q}</span>
+        <span class="chev"><svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></span>
+      </button>
+      <div class="obj-body" inert><div><div class="obj-inner">
+        <p class="obj-means">${o.means}</p>
+        <div class="obj-say">${o.say}</div>
+        <p class="obj-then">${o.then}</p>
+      </div></div></div>
+    </div>`).join("");
+}
+
+function renderCards(){
+  $("#fundamentals-grid").innerHTML = FUNDAMENTALS.map(c=>
+    `<div class="card"><span class="kicker">${c.k}</span><h4>${c.t}</h4>${c.b}</div>`).join("");
+  $("#mastery-grid").innerHTML = MASTERY.map(c=>
+    `<div class="card"><span class="kicker">${c.k}</span><h4>${c.t}</h4>${c.b}</div>`).join("");
+  $("#compliance-grid").innerHTML = COMPLIANCE.map(c=>`
+    <div class="callout ${c.sev==="medium"?"":"warn"}">
+      <svg viewBox="0 0 24 24"><path d="M12 9v4m0 4h.01M10.3 3.9 2.4 17.5A2 2 0 0 0 4.1 20.5h15.8a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"/></svg>
+      <div>
+        <b>${c.beat} — ${c.claim}</b>
+        <p style="margin-bottom:8px">${c.why}</p>
+        <div class="swap">
+          <div class="swap-row yes"><i>SAY</i><span>${c.fix}</span></div>
+        </div>
+      </div>
+    </div>`).join("");
+}
+
+function renderRubric(){
+  $("#rubric").innerHTML = RUBRIC.map((r,i)=>`
+    <div class="rub-row">
+      <span class="nav-num">${i+1}</span>
+      <span class="rub-name">${r.n}<span>${r.h}</span></span>
+      <span class="rub-opts">
+        ${[0,1,2].map(v=>`<button data-r="${i}" data-v="${v}" aria-pressed="${S.rubric[i]===v}">${v}</button>`).join("")}
+      </span>
+    </div>`).join("") + `
+    <div class="rub-foot">
+      <span class="rub-score" id="rub-score">—</span>
+      <span class="rub-verdict" id="rub-verdict">Score each beat to see where the pitch actually broke.</span>
+      <button class="pill" id="rub-clear">Clear</button>
+    </div>`;
+  updateRubric();
+}
+
+function updateRubric(){
+  const vals = RUBRIC.map((_,i)=>S.rubric[i]).filter(v=>v!==undefined);
+  const el = $("#rub-score"), vd = $("#rub-verdict");
+  if(!vals.length){ el.textContent="—"; vd.textContent="Score each beat to see where the pitch actually broke."; return; }
+  const total = vals.reduce((a,b)=>a+b,0), max = RUBRIC.length*2;
+  el.textContent = `${total}/${max}`;
+  const weak = RUBRIC.map((r,i)=>[r,S.rubric[i]]).filter(([,v])=>v===0).map(([r])=>strip(r.n));
+  const soft = RUBRIC.map((r,i)=>[r,S.rubric[i]]).filter(([,v])=>v===1).map(([r])=>strip(r.n));
+  if(weak.length) vd.innerHTML = `<b style="color:var(--coral)">Broken:</b> ${weak.join(", ")}. Drill the lowest one before your next shift — not the whole pitch.`;
+  else if(soft.length) vd.innerHTML = `<b style="color:var(--gold)">Soft:</b> ${soft.join(", ")}. Nothing broke; these are the ones costing you conversions.`;
+  else if(vals.length===RUBRIC.length) vd.innerHTML = `<b style="color:var(--accent)">Clean run.</b> If it still didn't close, it was the person, not the pitch. Next contact.`;
+  else vd.textContent = `${vals.length} of ${RUBRIC.length} beats scored.`;
+}
+
+/* ---------- progress ring ---------- */
+function updateRing(){
+  const done = BEATS.filter(b=>S.mastery[b.id]===2).length;
+  const pct = Math.round(done/BEATS.length*100);
+  const C = 2*Math.PI*15.5;
+  $("#ring .val").style.strokeDashoffset = C*(1-pct/100);
+  $("#ring-txt").textContent = pct+"%";
+  $("#ring").title = `${done} of ${BEATS.length} beats mastered`;
+}
+
+/* ============================================================
+   SEGMENTED CONTROLS
+   ============================================================ */
+function moveThumb(seg){
+  const active = $("button[aria-pressed='true']", seg);
+  const thumb = $(".seg-thumb", seg);
+  if(!active || !thumb) return;
+  thumb.style.width = active.offsetWidth+"px";
+  thumb.style.transform = `translateX(${active.offsetLeft-3}px)`;
+}
+function setSeg(sel, attr, val){
+  $$(sel).forEach(seg=>{
+    $$("button", seg).forEach(b=>b.setAttribute("aria-pressed", String(b.dataset[attr]===val)));
+    moveThumb(seg);
+  });
+}
+
+function setMode(m){
+  const prev = S.mode;
+  S.mode = m; save();
+  document.body.dataset.mode = m;
+  setSeg(".seg.modes", "mode", m);
+
+  if(m === "field"){
+    $$(".beat").forEach(b=>toggleBeat(b, true));
+  } else if(prev === "field"){
+    $$(".beat").forEach(b=>toggleBeat(b, false));
+  }
+
+  const drilling = m === "drill";
+  $$(".blank").forEach(b=>{
+    b.classList.remove("revealed");
+    if(drilling){
+      b.setAttribute("role","button");
+      b.setAttribute("tabindex","0");
+      b.setAttribute("aria-label","Hidden phrase, activate to reveal");
+    } else {
+      b.removeAttribute("role"); b.removeAttribute("tabindex"); b.removeAttribute("aria-label");
+    }
+  });
+
+  toast(m==="learn" ? "Learn \u2014 every layer open to you"
+      : drilling ? "Drill \u2014 tap a blank to check yourself"
+      : "Field \u2014 cue cards only");
+}
+
+function setTrack(t){
+  S.track = t; save();
+  document.body.dataset.track = t;
+  setSeg(".seg.tracks", "track", t);
+  $$(".beat").forEach(b=>{
+    const show = t==="all" || b.dataset.day===t;
+    b.style.display = show ? "" : "none";
+  });
+  $$(".nav-item[data-beat]").forEach(n=>{
+    const show = t==="all" || n.dataset.day===t;
+    n.style.display = show ? "" : "none";
+  });
+  $$(".flow-step").forEach(f=>{
+    const b = BEATS.find(x=>x.id===f.dataset.goto);
+    f.style.display = (t==="all" || String(b.day)===t) ? "" : "none";
+  });
+  $$(".flow-arrow").forEach((a,i)=>{
+    const prev = BEATS[i], next = BEATS[i+1];
+    const vis = t==="all" || (String(prev.day)===t && String(next.day)===t);
+    a.style.display = vis ? "" : "none";
+  });
+  if(t!=="all") toast(`${DAYS[t]} — beats ${BEATS.filter(b=>String(b.day)===t).map(b=>b.n).join(", ")}`);
+}
+
+/* ============================================================
+   ACCORDIONS + INTERACTIONS
+   ============================================================ */
+function toggleBeat(card, force){
+  const open = force!==undefined ? force : !card.classList.contains("is-open");
+  card.classList.toggle("is-open", open);
+  $(".beat-top", card).setAttribute("aria-expanded", String(open));
+  $(".beat-body", card).inert = !open;
+}
+
+document.addEventListener("click", e=>{
+  const seg = e.target.closest(".seg button");
+  if(seg){
+    if(seg.dataset.mode) setMode(seg.dataset.mode);
+    if(seg.dataset.track) setTrack(seg.dataset.track);
+    return;
+  }
+
+  const go = e.target.closest("[data-goto]");
+  if(go){ jumpTo(go.dataset.goto); return; }
+
+  const bt = e.target.closest(".beat-top");
+  if(bt && document.body.dataset.mode!=="field"){ toggleBeat(bt.closest(".beat")); return; }
+
+  const lt = e.target.closest(".layer-top");
+  if(lt){
+    const l = lt.closest(".layer");
+    const open = !l.classList.contains("open");
+    l.classList.toggle("open", open);
+    lt.setAttribute("aria-expanded", String(open));
+    $(".layer-body", l).inert = !open;
+    return;
+  }
+
+  const blank = e.target.closest(".blank");
+  if(blank){ blank.classList.toggle("revealed"); return; }
+
+  const act = e.target.closest("[data-act]");
+  if(act){
+    const card = act.closest(".beat");
+    $$(".blank", card).forEach(b=>b.classList.toggle("revealed", act.dataset.act==="reveal"));
+    return;
+  }
+
+  const mp = e.target.closest("[data-m]");
+  if(mp){
+    const card = mp.closest(".beat"), id = card.dataset.id, v = +mp.dataset.m;
+    S.mastery[id] = S.mastery[id]===v ? 0 : v; save();
+    const now = S.mastery[id]||0;
+    card.dataset.mastery = now;
+    $$("[data-m]", card).forEach(b=>b.setAttribute("aria-pressed", String(+b.dataset.m===now)));
+    const nav = $(`.nav-item[data-beat="${id}"]`); if(nav) nav.dataset.mastery = now;
+    updateRing();
+    if(now===2 && BEATS.every(b=>S.mastery[b.id]===2)) toast("All thirteen beats marked. Now run it at someone.");
+    return;
+  }
+
+  const ot = e.target.closest(".obj-top");
+  if(ot){
+    const o = ot.closest(".obj");
+    const open = !o.classList.contains("open");
+    o.classList.toggle("open", open);
+    ot.setAttribute("aria-expanded", String(open));
+    $(".obj-body", o).inert = !open;
+    return;
+  }
+
+  const cf = e.target.closest("[data-cat]");
+  if(cf){
+    const c = cf.dataset.cat;
+    $$("#obj-filters .pill").forEach(p=>{
+      const on = p.dataset.cat===c;
+      p.setAttribute("aria-pressed", String(on));
+      if(on) p.dataset.v="2"; else p.removeAttribute("data-v");
+    });
+    $$(".obj").forEach(o=>o.classList.toggle("hidden-filter", c!=="all" && o.dataset.cat!==c));
+    return;
+  }
+
+  const rb = e.target.closest("[data-r]");
+  if(rb){
+    const i = +rb.dataset.r, v = +rb.dataset.v;
+    S.rubric[i] = S.rubric[i]===v ? undefined : v;
+    if(S.rubric[i]===undefined) delete S.rubric[i];
+    save();
+    $$(`[data-r="${i}"]`).forEach(b=>b.setAttribute("aria-pressed", String(+b.dataset.v===S.rubric[i])));
+    updateRubric();
+    return;
+  }
+
+  if(e.target.closest("#rub-clear")){ S.rubric={}; save(); renderRubric(); return; }
+  if(e.target.closest("#btn-theme")){ toggleTheme(); return; }
+  if(e.target.closest("#btn-search")){ openPalette(); return; }
+  if(e.target.closest("#btn-timer")){ toggleTimer(); return; }
+  if(e.target.closest("#timer-close")){ toggleTimer(false); return; }
+  if(e.target.closest("#timer-go")){ timerGo(); return; }
+  if(e.target.closest("#timer-reset")){ timerReset(); return; }
+  if(e.target === $("#scrim")){ closePalette(); return; }
+});
+
+document.addEventListener("keydown", e=>{
+  const blank = e.target.closest?.(".blank");
+  if(blank && (e.key==="Enter"||e.key===" ")){ e.preventDefault(); blank.classList.toggle("revealed"); }
+});
+
+function jumpTo(id){
+  const el = document.getElementById(id) || document.getElementById("beat-"+id);
+  if(!el) return;
+  const card = el.closest(".beat");
+  if(card && document.body.dataset.mode!=="field") toggleBeat(card, true);
+  const y = el.getBoundingClientRect().top + window.scrollY - (parseInt(getComputedStyle(document.documentElement).getPropertyValue("--topbar"))||60) - 14;
+  window.scrollTo({top:y, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth"});
+  closePalette(false);
+}
+
+/* ============================================================
+   THEME
+   ============================================================ */
+function applyTheme(t){
+  document.documentElement.dataset.theme = t;
+  $("#icon-theme").innerHTML = t==="dark"
+    ? `<path d="M21 13a9 9 0 1 1-10-10 7 7 0 0 0 10 10Z"/>`
+    : `<circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.2 5.2l1.4 1.4M17.4 17.4l1.4 1.4M18.8 5.2l-1.4 1.4M6.6 17.4l-1.4 1.4"/>`;
+}
+function toggleTheme(){
+  const t = document.documentElement.dataset.theme==="dark" ? "light" : "dark";
+  S.theme = t; save(); applyTheme(t);
+  toast(t==="dark" ? "Field Dark" : "Daylight — built for outdoor screens");
+}
+
+/* ============================================================
+   TOAST
+   ============================================================ */
+let toastT, booting = true;
+function toast(msg){
+  if(booting) return;
+  const el = $("#toast");
+  el.textContent = msg; el.classList.add("on");
+  clearTimeout(toastT);
+  toastT = setTimeout(()=>el.classList.remove("on"), 2100);
+}
+
+/* ============================================================
+   SEARCH (reveal → act → retract)
+   ============================================================ */
+const INDEX = [];
+BEATS.forEach(b=>{
+  INDEX.push({t:`${b.n}. ${strip(b.title)}`, s:b.job, cat:DAYS[b.day], go:b.id,
+    body:[b.job,b.cue,...b.script.map(x=>x.t),b.why,b.delivery,b.trap,b.master,b.flag].map(strip).join(" ")});
+});
+OBJECTIONS.forEach((o,i)=>{
+  INDEX.push({t:strip(o.q), s:strip(o.say).slice(0,110), cat:"Objection", go:"obj-"+i,
+    body:[o.q,o.means,o.say,o.then,o.cat].map(strip).join(" ")});
+});
+FUNDAMENTALS.forEach(c=>INDEX.push({t:c.t, s:strip(c.b).slice(0,110), cat:"Fundamentals", go:"fundamentals", body:strip(c.k+" "+c.t+" "+c.b)}));
+MASTERY.forEach(c=>INDEX.push({t:c.t, s:strip(c.b).slice(0,110), cat:"Mastery", go:"mastery", body:strip(c.k+" "+c.t+" "+c.b)}));
+COMPLIANCE.forEach(c=>INDEX.push({t:strip(c.claim), s:strip(c.fix).slice(0,110), cat:"Compliance", go:"compliance", body:strip(c.beat+" "+c.claim+" "+c.why+" "+c.fix)}));
+
+let selIdx = 0, hits = [];
+function openPalette(){
+  $("#scrim").classList.add("on"); $("#palette").classList.add("on");
+  $("#q").value=""; runSearch(""); $("#q").focus();
+}
+function closePalette(restoreFocus=true){
+  if(!$("#palette").classList.contains("on")) return;
+  $("#scrim").classList.remove("on"); $("#palette").classList.remove("on");
+  // Returning focus to the trigger mid-keydown makes the Enter keyup synthesize a
+  // click on it and reopen the palette, so only restore on a plain dismissal.
+  if(restoreFocus) $("#btn-search").focus();
+  else document.activeElement?.blur();
+}
+function hl(text,q){
+  if(!q) return esc(text);
+  const i = text.toLowerCase().indexOf(q.toLowerCase());
+  if(i<0) return esc(text);
+  return esc(text.slice(0,i))+"<mark>"+esc(text.slice(i,i+q.length))+"</mark>"+esc(text.slice(i+q.length));
+}
+function runSearch(q){
+  q = q.trim();
+  hits = !q ? INDEX.slice(0,8)
+    : INDEX.map(it=>{
+        const b = it.body.toLowerCase(), t = it.t.toLowerCase(), n = q.toLowerCase();
+        let sc = 0;
+        if(t.includes(n)) sc += 10;
+        if(b.includes(n)) sc += 4;
+        n.split(/\s+/).forEach(w=>{ if(w && b.includes(w)) sc += 1; });
+        return {it, sc};
+      }).filter(x=>x.sc>0).sort((a,b)=>b.sc-a.sc).slice(0,10).map(x=>x.it);
+  selIdx = 0;
+  $("#results").innerHTML = hits.length
+    ? hits.map((h,i)=>`<button class="res ${i===0?"sel":""}" data-goto="${h.go}">
+        <b>${hl(h.t,q)}<span class="res-cat">${h.cat}</span></b><span>${hl(h.s,q)}</span></button>`).join("")
+    : `<div class="res-empty">Nothing matches “${esc(q)}”.</div>`;
+}
+$("#q").addEventListener("input", e=>runSearch(e.target.value));
+$("#q").addEventListener("keydown", e=>{
+  if(e.key==="ArrowDown"||e.key==="ArrowUp"){
+    e.preventDefault();
+    if(!hits.length) return;
+    selIdx = (selIdx + (e.key==="ArrowDown"?1:-1) + hits.length) % hits.length;
+    $$("#results .res").forEach((r,i)=>r.classList.toggle("sel", i===selIdx));
+    $$("#results .res")[selIdx].scrollIntoView({block:"nearest"});
+  }
+  if(e.key==="Enter" && hits[selIdx]){ e.preventDefault(); jumpTo(hits[selIdx].go); }
+});
+
+/* ============================================================
+   PACING TIMER
+   ============================================================ */
+let tRun=false, tSec=0, tInt=null;
+function fmt(s){ return `${Math.floor(s/60)}:${String(s%60).padStart(2,"0")}`; }
+function toggleTimer(force){
+  const on = force!==undefined ? force : !$("#timer").classList.contains("on");
+  $("#timer").classList.toggle("on", on);
+  if(!on){ timerStop(); } else { $("#timer-go").focus(); }
+}
+function timerTick(){
+  tSec++;
+  $("#clock").textContent = fmt(tSec);
+  let phase = PACE[0][1];
+  for(const [s,l] of PACE) if(tSec>=s) phase = l;
+  $("#timer-phase").textContent = phase;
+  const el = $("#timer");
+  el.classList.toggle("warn", tSec>=360 && tSec<420);
+  el.classList.toggle("over", tSec>=420);
+  $("#timer-hint").textContent = tSec>=420 ? "Over 7:00 — you have lost the close"
+    : tSec>=360 ? "Past 6:00 — start closing now"
+    : "Target: 4:30–6:00 for a full pitch";
+}
+function timerGo(){
+  tRun = !tRun;
+  $("#timer-go").textContent = tRun ? "Pause" : "Start";
+  if(tRun) tInt = setInterval(timerTick, 1000); else clearInterval(tInt);
+}
+function timerStop(){ tRun=false; clearInterval(tInt); $("#timer-go").textContent="Start"; }
+function timerReset(){
+  timerStop(); tSec=0; $("#clock").textContent="0:00";
+  $("#timer-phase").textContent="Ready";
+  $("#timer").classList.remove("warn","over");
+  $("#timer-hint").textContent="Target: 4:30–6:00 for a full pitch";
+}
+
+/* ============================================================
+   KEYBOARD
+   ============================================================ */
+const MODES = ["learn","drill","field"];
+document.addEventListener("keydown", e=>{
+  const typing = /^(INPUT|TEXTAREA)$/.test(e.target.tagName);
+  if(e.key==="Escape"){ closePalette(); return; }
+  if(typing) return;
+  if(e.key==="/" ){ e.preventDefault(); openPalette(); return; }
+  if(e.key==="k" && (e.metaKey||e.ctrlKey)){ e.preventDefault(); openPalette(); return; }
+  if(e.metaKey||e.ctrlKey||e.altKey) return;
+  if(e.key==="t"){ toggleTheme(); return; }
+  if(e.key==="p"){ toggleTimer(); return; }
+  if(e.key==="m"){ setMode(MODES[(MODES.indexOf(S.mode)+1)%3]); return; }
+  if(e.key==="j"||e.key==="k"){
+    const vis = $$(".beat").filter(b=>b.style.display!=="none");
+    if(!vis.length) return;
+    const top = (parseInt(getComputedStyle(document.documentElement).getPropertyValue("--topbar"))||60)+20;
+    let i = vis.findIndex(b=>b.getBoundingClientRect().top > top);
+    if(e.key==="j"){ i = i<0 ? vis.length-1 : i; }
+    else { i = (i<0 ? vis.length : i) - 2; if(i<0) i=0; }
+    jumpTo(vis[Math.max(0,Math.min(i,vis.length-1))].dataset.id);
+  }
+});
+
+/* ============================================================
+   SCROLLSPY
+   ============================================================ */
+function spy(){
+  const top = (parseInt(getComputedStyle(document.documentElement).getPropertyValue("--topbar"))||60)+80;
+  let cur = null;
+  const pitch = $("#pitch").getBoundingClientRect();
+  if(pitch.bottom > top && pitch.top < innerHeight){
+    $$(".beat").forEach(b=>{ if(b.style.display!=="none" && b.getBoundingClientRect().top <= top) cur = b.dataset.id; });
+  }
+  $$(".nav-item").forEach(n=>n.setAttribute("aria-current", String(n.dataset.beat===cur && cur!==null)));
+}
+
+/* ============================================================
+   INIT
+   ============================================================ */
+(function init(){
+  applyTheme(S.theme || (matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark"));
+  renderBeats(); renderRail(); renderObjections(); renderCards(); renderRubric();
+  $$(".beat").forEach(b=>b.classList.add("beat-in"));
+  setMode(S.mode || "learn");
+  setTrack(S.track || "all");
+  $$(".rail-tracks button").forEach(b=>b.setAttribute("aria-pressed", String(b.dataset.track===(S.track||"all"))));
+  updateRing();
+  requestAnimationFrame(()=>$$(".seg").forEach(moveThumb));
+  addEventListener("resize", ()=>$$(".seg").forEach(moveThumb), {passive:true});
+  let raf; addEventListener("scroll", ()=>{ if(raf) return; raf = requestAnimationFrame(()=>{ spy(); raf=null; }); }, {passive:true});
+  spy();
+  booting = false;
+  if(!S.seen){
+    S.seen = 1; save();
+    const hint = matchMedia("(pointer: fine)").matches
+      ? "Press / to search · m for mode · p for the pacing timer"
+      : "Tap Field for cue cards · Drill to memorize";
+    setTimeout(()=>toast(hint), 900);
+  }
+})();
+</script>
+</body>
+</html>
